@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Financial Analysis — SamGYohann</title>
+<title>Samuel Gebreyohannes | Financial Analysis</title>
+<meta name="description" content="Restructuring, valuation and quantitative projects by Samuel Gebreyohannes, finance student at Virginia Commonwealth University.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,125 +46,62 @@
   .footer-left { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-4); }
   .footer-link { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-3); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 1px; transition: color 0.12s, border-color 0.12s; }
   .footer-link:hover { color: var(--ink); border-color: var(--ink); }
+  .project-date { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-3); }
+  .header-links { margin-top: 1.25rem; display: flex; gap: 1.25rem; }
+  .header-label, .section-label, .footer-left, .project-num { color: var(--ink-3); }
+  .project-title { font-size: 15px; }
+  @media (max-width: 520px) { .page { padding: 3.5rem 1.25rem 4rem; } .project-arrow { display: none; } .header-name { font-size: 34px; } }
 </style>
 </head>
 <body>
 <div class="page">
- 
+
   <div class="header">
-    <div class="header-label">SamGYohann — Independent Research</div>
+    <div class="header-label">Samuel Gebreyohannes</div>
     <div class="header-name">Financial Analysis</div>
-    <div class="header-sub">Quantitative, analytical &amp; market research</div>
+    <div class="header-sub">Restructuring, valuation &amp; quantitative research</div>
     <div class="gold-rule"></div>
-    <div class="header-desc">Valuation. Distress. Quantitative research. Each project built from source material, applied to real companies, held to a real standard.</div>
+    <div class="header-desc">Projects by a finance student at Virginia Commonwealth University, graduating December 2027.</div>
+    <div class="header-links"><a class="footer-link" href="https://www.linkedin.com/in/samuel-gebreyohannes">LinkedIn</a><a class="footer-link" href="https://github.com/SamGYohann">GitHub</a></div>
   </div>
- 
-  <div class="section-label">High priority</div>
+
+  <div class="section-label">Projects</div>
   <div class="project-list">
- 
+
     <a class="project-row clickable" href="./bbb-turnaround/index.html">
       <div class="project-num">01</div>
       <div class="project-body">
-        <div class="project-top">
-          <span class="project-title">Distressed Company Teardown — Bed Bath &amp; Beyond</span>
-          <span class="project-tag tag-live">Live</span>
-          <span class="project-tag priority-high">High priority</span>
-        </div>
-        <div class="project-desc">Full Chapter 11 analysis — failure diagnosis, capital structure by creditor class, 13-week cash flow model, liquidation waterfall, 72-hour stabilization plan, and four-scenario analysis. Primary calling card for restructuring, asset management, and S&amp;T roles.</div>
+        <div class="project-top"><span class="project-title">Bed Bath &amp; Beyond Restructuring Analysis</span><span class="project-date">2026</span></div>
+        <div class="project-desc">What a restructuring team could have done five months before the Chapter 11 filing. Includes a 13-week cash flow, the $1.8B debt structure, a recovery waterfall and four operating scenarios, built from SEC and court filings.</div>
       </div>
       <div class="project-arrow">→</div>
     </a>
- 
-    <div class="project-row inactive">
+
+    <a class="project-row clickable" href="./dcf-valuation/index.html">
       <div class="project-num">02</div>
       <div class="project-body">
-        <div class="project-top">
-          <span class="project-title">Trading System Documentation — Prop-Framed</span>
-          <span class="project-tag tag-next">Next</span>
-          <span class="project-tag priority-high">High priority</span>
-        </div>
-        <div class="project-desc">Full systematic operation — edge identification methodology, probabilistic sizing (Kelly framework), CLV-equivalent tracking, kill switch logic, five hard-rule gates — reframed in market language and applied to a specific instrument. Real P&amp;L documented.</div>
+        <div class="project-top"><span class="project-title">CME Group DCF Valuation</span><span class="project-date">Mar 2026</span></div>
+        <div class="project-desc">Five-year discounted cash flow model in Python. Base case of about $198 per share against a $320 market price, with a sensitivity table across WACC and terminal growth.</div>
       </div>
       <div class="project-arrow">→</div>
-    </div>
- 
-    <div class="project-row inactive">
+    </a>
+
+    <a class="project-row clickable" href="./regression-analysis/index.html">
       <div class="project-num">03</div>
       <div class="project-body">
-        <div class="project-top">
-          <span class="project-title">Competitive Intelligence Teardown</span>
-          <span class="project-tag tag-next">Next</span>
-          <span class="project-tag priority-high">High priority</span>
-        </div>
-        <div class="project-desc">Identify the most vulnerable company in a chosen industry. Full thesis on why it's exposed, what an acquirer or activist should do, and the decision timeline. Pure analytical thinking on display.</div>
-      </div>
-      <div class="project-arrow">→</div>
-    </div>
- 
-  </div>
- 
-  <div class="section-label">Med priority</div>
-  <div class="project-list">
- 
-    <a class="project-row clickable" href="./dcf-valuation/index.html">
-      <div class="project-num">04</div>
-      <div class="project-body">
-        <div class="project-top">
-          <span class="project-title">DCF Valuation — CME Group</span>
-          <span class="project-tag tag-done">Complete</span>
-          <span class="project-tag priority-med">Med priority</span>
-        </div>
-        <div class="project-desc">Full discounted cash flow valuation model built from public filings. Baseline financial modeling credential.</div>
+        <div class="project-top"><span class="project-title">Premier League Expected Goals Regression</span></div>
+        <div class="project-desc">Class project in Python testing how well expected goals explain actual goals, using 152 full-match appearances by forwards in 2024–25. Correlation of 0.57.</div>
       </div>
       <div class="project-arrow">→</div>
     </a>
- 
-    <a class="project-row clickable" href="./regression-analysis/index.html">
-      <div class="project-num">05</div>
-      <div class="project-body">
-        <div class="project-top">
-          <span class="project-title">Regression Analysis — Premier League xG</span>
-          <span class="project-tag tag-done">Complete</span>
-          <span class="project-tag priority-med">Med priority</span>
-        </div>
-        <div class="project-desc">Python-based regression model projecting expected-goal outcomes. Demonstrates quantitative and Python capability — foundation for a financially adjacent version.</div>
-      </div>
-      <div class="project-arrow">→</div>
-    </a>
- 
-    <div class="project-row inactive">
-      <div class="project-num">06</div>
-      <div class="project-body">
-        <div class="project-top">
-          <span class="project-title">Credit / Earnings Quantitative Model</span>
-          <span class="project-tag tag-next">Next</span>
-          <span class="project-tag priority-med">Med priority</span>
-        </div>
-        <div class="project-desc">Same regression architecture as the xG project applied to a financial target — credit default prediction, earnings surprise, or sector rotation signals. Closes the gap between "can code" and "understands markets."</div>
-      </div>
-      <div class="project-arrow">→</div>
-    </div>
- 
-    <div class="project-row inactive">
-      <div class="project-num">07</div>
-      <div class="project-body">
-        <div class="project-top">
-          <span class="project-title">Sector Deep-Dive — Single Industry Thesis</span>
-          <span class="project-tag tag-next">Next</span>
-          <span class="project-tag priority-med">Med priority</span>
-        </div>
-        <div class="project-desc">Pick one industry. Build a complete thesis — structural dynamics, top three players, capital flow analysis, contrarian view on where the market is wrong. Signals depth over breadth.</div>
-      </div>
-      <div class="project-arrow">→</div>
-    </div>
- 
+
   </div>
- 
+
   <div class="footer">
-    <div class="footer-left">github.com/SamGYohann</div>
+    <div class="footer-left">For educational purposes. Not investment advice.</div>
     <a class="footer-link" href="https://github.com/SamGYohann/Financial-Analysis">View on GitHub →</a>
   </div>
- 
+
 </div>
 </body>
 </html>
