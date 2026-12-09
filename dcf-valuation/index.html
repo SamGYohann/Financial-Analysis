@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>CME_Group_DCF_Valuation_</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>CME Group DCF Valuation | Samuel Gebreyohannes</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7793,7 +7793,8 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
+<!-- End of mermaid configuration --><style>.anchor-link{display:none!important}</style>
+</head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
@@ -7819,7 +7820,7 @@ free cash flow using actual depreciation and CapEx figures.</p>
 <h2 id="Key-Findings">Key Findings<a class="anchor-link" href="#Key-Findings">¶</a></h2><ul>
 <li>Base case implied share price: $197.52</li>
 <li>Current market price: $319.64</li>
-<li>Market appears to price CME at ~7% WACC / 3.5% terminal growth</li>
+<li>At a 7% WACC, the market price implies terminal growth between 3.0% and 3.5%</li>
 <li>CME demonstrates strong operating leverage with margins expanding
 from 60.2% (2022) to 64.9% (2025)</li>
 <li>Asset-light model: CapEx/Revenue ratio of ~1.3%, depreciation
@@ -7827,8 +7828,8 @@ exceeds CapEx annually</li>
 </ul>
 <h2 id="Conclusion">Conclusion<a class="anchor-link" href="#Conclusion">¶</a></h2><p>CME Group's dominant market position as operator of the world's
 largest derivatives exchange — including ES and NQ futures markets —
-justifies a premium valuation. The gap between my base case ($197)
-and market price ($319) is explained by the market assigning lower
+justifies a premium valuation. The gap between my base case ($198)
+and market price ($320) is explained by the market assigning lower
 risk and higher long-term growth than conservative assumptions reflect.</p>
 </div>
 </div>
@@ -8188,14 +8189,12 @@ Name: EBIT, dtype: float64
 2024: $6.13B
 2023: $5.58B
 2022: $5.02B
-2021: $nanB
 
 Operating Income by year:
 2025: $4.23B
 2024: $3.93B
 2023: $3.44B
 2022: $3.02B
-2021: $nanB
 </pre>
 </div>
 </div>
@@ -8288,7 +8287,7 @@ Operating Income by year:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>"Why 7% for the first three years?" "CME's historical revenue growth averaged roughly 9% over the past three years but showed deceleration from 11% to 6.4%. I used 7% as a conservative forward estimate reflecting continued deceleration while accounting for CME's dominant market position in futures trading and structural tailwinds from increasing derivatives market participation globally."</p>
+<p>CME's historical revenue growth averaged roughly 9% over the past three years but showed deceleration from 11% to 6.4%. I used 7% for the first three years as a conservative forward estimate reflecting continued deceleration while accounting for CME's dominant market position in futures trading and structural tailwinds from increasing derivatives market participation globally.</p>
 </div>
 </div>
 </div>
@@ -8340,7 +8339,7 @@ Operating Income by year:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Quick checkpoint</p>
+<p><strong>2030 check</strong></p>
 <p>Projected Revenue 2030: $8.81B</p>
 <p>Projected Operating Income 2030: $5.90B</p>
 <p>Implied 2030 margin: 67%</p>
@@ -8512,7 +8511,7 @@ Name: Capital Expenditure, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Used 9% WACC reflecting CME's dominant market position, predictable cash flows, and low business risk.</p>
+<p>Assumed a 9% WACC, a conservative rate for a company with CME's market position and predictable cash flows.</p>
 </div>
 </div>
 </div>
@@ -8634,16 +8633,6 @@ Total Enterprise Value: $70.01B
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/tmp/ipykernel_1221/2753268930.py:2: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
-  total_debt = cme.balance_sheet.loc["Total Debt"][0] / 1e9
-/tmp/ipykernel_1221/2753268930.py:3: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
-  cash = cme.balance_sheet.loc["Cash And Cash Equivalents"][0] / 1e9
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Total Debt: $3.42B
 Cash: $4.42B
@@ -8731,7 +8720,7 @@ WACC 11%    135.96    141.71    148.18    155.51    163.88
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Base case DCF at 9% WACC and 3% terminal growth implies 197 per share. Sensitivity analysis reveals the current market price of $319 is consistent with a 7% WACC and 3.5% terminal growth rate — assumptions that are defensible given CME's dominant market position and near-monopolistic control of US futures markets.</p>
+<p>Base case DCF at 9% WACC and 3% terminal growth implies $198 per share. Sensitivity analysis reveals at a 7% WACC, the current market price of $320 falls between 3.0% terminal growth ($296) and 3.5% ($333) — assumptions that are defensible given CME's dominant market position and near-monopolistic control of US futures markets.</p>
 </div>
 </div>
 </div>
