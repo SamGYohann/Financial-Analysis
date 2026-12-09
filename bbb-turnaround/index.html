@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bed Bath & Beyond — Turnaround Simulation</title>
+<title>Bed Bath &amp; Beyond Restructuring Analysis | Samuel Gebreyohannes</title>
+<meta name="description" content="Restructuring analysis of Bed Bath &amp; Beyond built from SEC and court filings: 13-week cash flow, capital structure, recovery waterfall and four scenarios.">
+<meta property="og:title" content="Bed Bath &amp; Beyond Restructuring Analysis">
+<meta property="og:description" content="13-week cash flow, capital structure, recovery waterfall and four scenarios, built from SEC and court filings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -616,1201 +619,340 @@
   .indent { padding-left: 1rem; border-left: 2px solid var(--paper-3); margin: 0.5rem 0; }
 
   .gold { color: #c8a96e; }
+
+  .scroll { overflow-x: auto; margin: 1.25rem 0 2rem; }
+  .scroll table { margin: 0; min-width: 980px; font-size: 11px; }
+  .scroll.mid table { min-width: 620px; font-size: 13px; }
+  #cashflow { max-width: 1120px; }
+  #cashflow td, #cashflow th { padding: 0.45rem 0.4rem; }
+  #cashflow .scroll td { font-family: var(--font-mono); font-size: 11px; white-space: nowrap; }
+  #cashflow .scroll td:first-child { font-family: var(--font-sans); font-size: 12px; }
+  .grp td { font-size: 10px !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); background: var(--paper-2); }
+  .neg { color: var(--red); }
+  .src { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); }
+  .callout a, li a { color: #2563a0; }
+  .cover-meta { max-width: 680px; }
+  .status-badge { align-self: flex-start; }
+  #exec .stat-grid { grid-template-columns: repeat(3, 1fr); }
+  .waterfall-label { width: 270px; min-width: 270px; }
+  .wf-out { position: absolute; top: 0; height: 100%; display: flex; align-items: center; padding-left: 8px; font-family: var(--font-mono); font-size: 10px; color: var(--ink-2); white-space: nowrap; }
+  @media (max-width: 860px) {
+    nav { display: none; }
+    main { margin-left: 0; }
+    section, .doc-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+    section { padding-top: 3rem; padding-bottom: 3rem; }
+    #cover { min-height: 0; padding-top: 4rem; padding-bottom: 3rem; }
+    .cover-title { font-size: 42px; }
+    .cover-meta, .action-grid { grid-template-columns: 1fr 1fr; }
+    .cover-meta-item:nth-child(2) { border-right: none; }
+    #exec .stat-grid { grid-template-columns: 1fr 1fr; }
+    .waterfall-bar { flex-direction: column; align-items: stretch; gap: 3px; }
+    .waterfall-label { width: auto; min-width: 0; }
+    .waterfall-track { flex: none; width: 100%; }
+    .doc-footer { flex-direction: column; gap: 6px; }
+  }
+  @media (max-width: 520px) { .action-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
 <nav id="sidenav">
   <div class="nav-brand">
-    <div class="label">Turnaround Simulation</div>
+    <div class="label">Restructuring Analysis</div>
     <div class="title">Bed Bath &amp; Beyond</div>
   </div>
-
-  <div class="nav-section-label">Document</div>
+  <div class="nav-section-label">Overview</div>
   <a href="#cover"><span class="num">00</span> Cover</a>
   <a href="#exec"><span class="num">01</span> Executive Summary</a>
-
   <div class="nav-section-label">Analysis</div>
   <a href="#diagnosis"><span class="num">02</span> Failure Diagnosis</a>
   <a href="#capital"><span class="num">03</span> Capital Structure</a>
   <a href="#cashflow"><span class="num">04</span> 13-Week Cash Flow</a>
-  <a href="#waterfall"><span class="num">05</span> Liquidation Waterfall</a>
-
+  <a href="#waterfall"><span class="num">05</span> Recovery Waterfall</a>
   <div class="nav-section-label">Intervention</div>
-  <a href="#h72"><span class="num">06</span> First 72 Hours</a>
-  <a href="#h30"><span class="num">07</span> First 30 Days</a>
-  <a href="#actions"><span class="num">08</span> Cut / Protect / Sell</a>
-  <a href="#scenarios"><span class="num">09</span> Scenario Analysis</a>
+  <a href="#plan"><span class="num">06</span> 72 Hours to 30 Days</a>
+  <a href="#scenarios"><span class="num">07</span> Scenario Analysis</a>
+  <div class="nav-section-label">Support</div>
+  <a href="#check"><span class="num">08</span> Model vs. Actual</a>
+  <a href="#sources"><span class="num">09</span> Sources &amp; Assumptions</a>
 </nav>
 
 <main>
 
-<!-- COVER -->
 <section id="cover" style="max-width:860px;">
-  <div class="cover-label">Project Meridian — Confidential Working Document</div>
+  <div class="cover-label">Samuel Gebreyohannes · Independent analysis from public filings</div>
   <div class="cover-title">Bed Bath<br>&amp; Beyond</div>
-  <div class="cover-subtitle">Turnaround Simulation &amp; Restructuring Analysis</div>
-
+  <div class="cover-subtitle">Restructuring Analysis &amp; Turnaround Simulation</div>
   <div class="cover-meta">
-    <div class="cover-meta-item">
-      <div class="k">Filed</div>
-      <div class="v">Aug 9, 2023</div>
-    </div>
-    <div class="cover-meta-item">
-      <div class="k">Chapter</div>
-      <div class="v">11</div>
-    </div>
-    <div class="cover-meta-item">
-      <div class="k">Peak Stores</div>
-      <div class="v">1,549</div>
-    </div>
-    <div class="cover-meta-item">
-      <div class="k">Debt at Filing</div>
-      <div class="v">~$5.2B</div>
-    </div>
+    <div class="cover-meta-item"><div class="k">Filed Chapter 11</div><div class="v">Apr 23, 2023</div></div>
+    <div class="cover-meta-item"><div class="k">Court</div><div class="v">D. New Jersey</div></div>
+    <div class="cover-meta-item"><div class="k">Funded Debt</div><div class="v">$1.82B</div></div>
+    <div class="cover-meta-item"><div class="k">Stores Left</div><div class="v">~480</div></div>
   </div>
-
   <div class="cover-divider"></div>
   <div class="cover-abstract">
-    This document simulates a turnaround intervention for Bed Bath &amp; Beyond as if a restructuring team arrived in Q3 2022 — one year before the Chapter 11 filing. It uses public financial data (10-K, 10-Q, 8-K filings), court documents, and capital market data to construct a full operating and financial picture, then prescribes a precise intervention sequence.
+    What if a restructuring team had walked in on November 26, 2022, five months before the filing? This analysis starts from that quarter’s reported numbers, forecasts cash for 13 weeks, tests four ways forward, and then compares the results with what actually happened. Inputs come from SEC and court filings where available. Everything else is labeled as an assumption.
   </div>
-
-  <div class="status-badge red"><span class="dot"></span> Distressed — Pre-Filing Intervention Scenario</div>
+  <div class="status-badge red"><span class="dot"></span> Simulation, pre-filing intervention</div>
 </section>
 
-<!-- EXEC SUMMARY -->
 <section id="exec">
   <div class="section-num">01</div>
   <h2>Executive Summary</h2>
   <div class="section-rule"></div>
-  <div class="section-lead">
-    Board-level assessment. This is the document a restructuring advisor would walk into the boardroom with.
-  </div>
+  <div class="section-lead">The stores were burning cash, but the lenders’ borrowing base set the deadline. Only a much smaller chain came close to breaking even, and even that version could not carry the existing debt.</div>
 
   <div class="stat-grid">
-    <div class="stat-item">
-      <div class="sk">Revenue (FY2022)</div>
-      <div class="sv red">$7.9B</div>
-      <div class="sc">↓ from $11.2B in FY2019</div>
-    </div>
-    <div class="stat-item">
-      <div class="sk">Adj. EBITDA (FY2022)</div>
-      <div class="sv red">$(223)M</div>
-      <div class="sc">Negative. No path to break-even at current structure</div>
-    </div>
-    <div class="stat-item">
-      <div class="sk">Total Debt</div>
-      <div class="sv red">~$5.2B</div>
-      <div class="sc">$2.9B drawn ABL + FILO + unsecured notes</div>
-    </div>
-    <div class="stat-item">
-      <div class="sk">Cash (Q3 FY2022)</div>
-      <div class="sv red">$153M</div>
-      <div class="sc">Against $500M+ quarterly cash burn rate</div>
-    </div>
-    <div class="stat-item">
-      <div class="sk">Gross Margin</div>
-      <div class="sv amber">28.3%</div>
-      <div class="sc">↓ from 38.6% (FY2019). Structural deterioration</div>
-    </div>
-    <div class="stat-item">
-      <div class="sk">Stores Operating</div>
-      <div class="sv amber">~900</div>
-      <div class="sc">Down from 1,549 at peak; ~350 estimated unprofitable</div>
-    </div>
+    <div class="stat-item"><div class="sk">Q3 FY2022 Sales</div><div class="sv red">$1.26B</div><div class="sc">Down 33% from a year earlier</div></div>
+    <div class="stat-item"><div class="sk">Q3 Adj. EBITDA</div><div class="sv red">$(225)M</div><div class="sc">In a single quarter</div></div>
+    <div class="stat-item"><div class="sk">Q3 Gross Margin</div><div class="sv red">22.1%</div><div class="sc">31.6% for FY2021</div></div>
+    <div class="stat-item"><div class="sk">Cash, Nov 26, 2022</div><div class="sv amber">$154M</div><div class="sc">About $0.5B with unused credit</div></div>
+    <div class="stat-item"><div class="sk">Q3 Operating Cash Flow</div><div class="sv red">$(308)M</div><div class="sc">Plus $96M of capex</div></div>
+    <div class="stat-item"><div class="sk">Long-Term Debt</div><div class="sv amber">$1.94B</div><div class="sc">At Nov 26, 2022</div></div>
   </div>
 
-  <h3>The Situation</h3>
-  <p>Bed Bath &amp; Beyond is a structurally broken retailer with a fundamentally unworkable cost base, a debt load that cannot be serviced from operations, and a brand that has lost pricing power with both customers and suppliers. This is not a cyclical downturn. The company executed a <strong>strategic inversion</strong> — it removed the one thing that made it worth visiting (national brands and deep SKU depth), replaced it with private label goods that customers rejected, and funded the experiment with leveraged buybacks that extracted $11.8B in equity between 2004 and 2021.</p>
-
-  <p>By Q3 FY2022, the company was burning cash faster than it could raise it. Vendor credit had tightened to near-zero terms. Shelf gaps in stores were visible to customers. The ABL borrowing base was collapsing as inventory values deteriorated. Management was cycling through its fourth CEO in two years.</p>
-
-  <h3>The Core Thesis</h3>
-  <div class="callout red">
-    <strong>This company cannot be saved in its current form.</strong> The question is not whether to restructure — it is whether enough value can be preserved in a going-concern sale or managed wind-down to return anything above liquidation to senior secured creditors. A traditional operational turnaround is not achievable on the available liquidity runway.
-  </div>
-
-  <h3>Recommended Path</h3>
-  <p>If a restructuring team arrived in Q3 2022 with full board authority, the recommended path is a <strong>prepackaged or prenegotiated Chapter 11</strong> with a simultaneous marketing process for the buybuy BABY division (est. standalone value $400–600M) and a controlled store liquidation that funds the estate. The ABL and FILO lenders would emerge as the primary constituency. Unsecured noteholders would receive a negotiated package of residual equity or cash depending on the asset sale outcome.</p>
-
-  <h3>What This Document Covers</h3>
+  <h3>Findings</h3>
   <ul>
-    <li>Full diagnosis of how and why the company collapsed — operationally, strategically, and financially</li>
-    <li>Capital structure map by creditor class with recovery rate estimates</li>
-    <li>13-week cash flow model built from the last clean quarterly filing</li>
-    <li>Liquidation and recovery waterfall against the secured debt stack</li>
-    <li>Specific 72-hour and 30-day intervention plans with named actions</li>
-    <li>Cut / protect / renegotiate / sell framework applied to the actual business</li>
-    <li>Four-scenario analysis: base, aggressive cuts, supplier stretch, store closures</li>
+    <li><strong>Liquidity:</strong> the base case burns $277M in 13 weeks and leaves $117M of liquidity, about three weeks of runway at the closing burn rate.</li>
+    <li><strong>The trigger:</strong> if lenders hold back $200M of availability, liquidity drops below $100M in week 9 and runs out in week 11.</li>
+    <li><strong>The fulcrum:</strong> at the filing, value breaks in the FILO loan. The DIP and FILO group recovers 14% to 58%, 39% in the mid case. Unsecured creditors get nothing in any case.</li>
+    <li><strong>The way forward:</strong> shrinking to about 400 stores is the only scenario near EBITDA break-even, and it still loses money after interest.</li>
   </ul>
 
-  <div class="callout neutral">
-    <strong>Data sources:</strong> BB&amp;B 10-K FY2022 (filed Apr 2022), 10-Q Q3 FY2022 (filed Jan 2023), 8-K filings Q1–Q3 FY2023, Chapter 11 first-day declaration (Aug 2023), Bloomberg terminal data, court-filed schedules of assets and liabilities.
+  <h3>Recommended Path</h3>
+  <div class="callout red">
+    <strong>File early, shrink hard, and equitize the notes.</strong> Use the remaining liquidity to enter Chapter 11 in December 2022 with lender support, close down to roughly 400 stores, market buybuy BABY while it is still operating, and convert the $1.03B of unsecured notes to equity. Waiting let the inventory, which was the main source of value, run down.
   </div>
 </section>
 
-<!-- DIAGNOSIS -->
 <section id="diagnosis">
   <div class="section-num">02</div>
   <h2>Failure Diagnosis</h2>
   <div class="section-rule"></div>
-  <div class="section-lead">
-    Why the company actually collapsed. Not the surface narrative — the structural causes in order of severity.
-  </div>
+  <div class="section-lead">Buybacks and a failed private-label push started a loop: less cash, emptier shelves, lower sales, tighter vendor credit.</div>
 
-  <h3>Root Cause Map</h3>
-
+  <h3>Root Causes</h3>
   <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-dot red"></div>
-      <div class="tl-date">2004 – 2021</div>
-      <div class="tl-title">Capital Destruction via Leveraged Buybacks — $11.8B Extracted</div>
-      <div class="tl-body">The company repurchased $11.8B of its own stock using cash and debt over 17 years, leaving the balance sheet with virtually no equity cushion. This was not growth investment — it was financial engineering to support EPS metrics and management compensation. By 2019, the company had negative tangible book value. When revenue declined, there was nothing to absorb the shock. This is the original sin. Everything else is downstream.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot red"></div>
-      <div class="tl-date">2019 – 2021</div>
-      <div class="tl-title">The Mark Tritton Disaster — Private Label Pivot</div>
-      <div class="tl-body">Incoming CEO Mark Tritton (ex-Target) eliminated 80% of national brand SKUs and replaced them with eight house private-label brands. The logic borrowed from Target's playbook failed catastrophically in the BB&amp;B context: BB&amp;B's customers came for brands. The "owned brand" strategy removed the reason to visit. Comparable store sales declined 14% in FY2021 and accelerated to (25%) in Q1 FY2022. The private label goods also had longer lead times and required deeper inventory commitments — exactly the wrong structure entering a supply chain and inflation shock year.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot red"></div>
-      <div class="tl-date">2021 – 2022</div>
-      <div class="tl-title">Vendor Confidence Collapse — The Self-Reinforcing Death Spiral</div>
-      <div class="tl-body">As same-store sales collapsed, vendors began requiring shorter payment terms or prepayment. This compressed the working capital cycle and increased cash outflow precisely when operating cash flow was falling. Shelf gaps appeared in stores. Shelf gaps accelerated comp declines. Comp declines further deteriorated vendor confidence. By mid-2022, key suppliers had reduced or eliminated credit terms entirely. The company's ABL availability — collateral-based against inventory and AR — began shrinking in tandem with inventory quality.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot amber"></div>
-      <div class="tl-date">2022</div>
-      <div class="tl-title">Management Instability — Four CEOs in Two Years</div>
-      <div class="tl-body">Tritton was fired June 2022. Sue Gove was named interim, then permanent CEO. The board could not articulate or execute a coherent turnaround thesis. Capital raise attempts (the at-the-market equity offering in early 2023) were dilutive and ultimately failed to bridge the liquidity gap. Investor confidence — including the Ryan Cohen meme-stock episode in August 2022 — added volatility without capital or strategic clarity.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot amber"></div>
-      <div class="tl-date">2022 – 2023</div>
-      <div class="tl-title">Lease Overhang — 900 Locations, Mostly Unprofitable</div>
-      <div class="tl-body">The company operated under long-term leases on an oversized store fleet. At peak, 1,549 locations. Post-COVID, traffic patterns had shifted permanently toward e-commerce. Management was slow to execute lease renegotiations or closure programs. The real estate portfolio became a cash drain rather than an asset — fixed occupancy costs on deteriorating revenue bases compressed store-level margins to negative territory across a large portion of the fleet.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot amber"></div>
-      <div class="tl-date">Structural</div>
-      <div class="tl-title">Technology and E-Commerce Underinvestment</div>
-      <div class="tl-body">While competitors (Wayfair, Amazon, Target, Williams-Sonoma) invested aggressively in digital, BB&amp;B's e-commerce infrastructure remained dated. The company's website lacked the discovery and recommendation engine that competitors deployed. Digital revenue as a percentage of total was below category benchmarks. When stores became a liability, there was no digital business of sufficient scale to partially offset the decline.</div>
-    </div>
+    <div class="tl-item"><div class="tl-dot red"></div><div class="tl-date">2004 – 2022</div><div class="tl-title">Buybacks used up the cushion</div><div class="tl-body">The company spent a reported $11.8B on its own stock from 2004. That included a program raised to $1B in April 2021, in the middle of the turnaround. Cash fell from $1.35B at the end of FY2020 to $440M a year later.</div></div>
+    <div class="tl-item"><div class="tl-dot red"></div><div class="tl-date">2020 – 2022</div><div class="tl-title">The private-label pivot emptied shelves</div><div class="tl-body">Management replaced national brands with its own labels. The first-day declaration says this lengthened lead times and left shelves empty. About $100M of sales went unfilled in Q3 2021 and about $175M in Q4.</div></div>
+    <div class="tl-item"><div class="tl-dot red"></div><div class="tl-date">2022</div><div class="tl-title">Vendors stopped extending credit</div><div class="tl-body">The company slowed vendor payments in the first half of 2022, and vendors tightened terms in response. By December, stores were about 35% out of stock in the middle of the holiday season.</div></div>
+    <div class="tl-item"><div class="tl-dot red"></div><div class="tl-date">Dec 2022 – Jan 2023</div><div class="tl-title">The borrowing base gave out</div><div class="tl-body">JPMorgan, the ABL agent, issued two reserve notices in December. By mid-January the company was overadvanced by nearly $200M. The bank took control of cash on January 23 and accelerated the loans on January 25.</div></div>
+    <div class="tl-item"><div class="tl-dot amber"></div><div class="tl-date">Feb – Apr 2023</div><div class="tl-title">New equity bought a little time</div><div class="tl-body">A stock offering raised about $360M and the lenders waived the defaults, but it was not enough to restock stores. The company filed on April 23, 2023.</div></div>
   </div>
 
-  <h3>The Numbers That Tell the Story</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Metric</th>
-        <th class="r">FY2019</th>
-        <th class="r">FY2020</th>
-        <th class="r">FY2021</th>
-        <th class="r">FY2022</th>
-        <th class="r">Trend</th>
-      </tr>
-    </thead>
+  <h3>The Numbers</h3>
+  <div class="scroll mid"><table>
+    <thead><tr><th>Metric</th><th class="r">FY2019</th><th class="r">FY2020</th><th class="r">FY2021</th><th class="r">FY2022</th></tr></thead>
     <tbody>
-      <tr>
-        <td><strong>Net Revenue</strong></td>
-        <td class="r mono">$11.2B</td>
-        <td class="r mono">$9.3B</td>
-        <td class="r mono">$7.9B</td>
-        <td class="r mono">$5.6B</td>
-        <td class="r"><span class="tag red">−50%</span></td>
-      </tr>
-      <tr>
-        <td><strong>Gross Margin %</strong></td>
-        <td class="r mono">38.6%</td>
-        <td class="r mono">35.1%</td>
-        <td class="r mono">32.0%</td>
-        <td class="r mono">28.3%</td>
-        <td class="r"><span class="tag red">−1030bps</span></td>
-      </tr>
-      <tr>
-        <td><strong>SG&amp;A % Revenue</strong></td>
-        <td class="r mono">35.2%</td>
-        <td class="r mono">34.0%</td>
-        <td class="r mono">38.1%</td>
-        <td class="r mono">44.6%</td>
-        <td class="r"><span class="tag red">+940bps</span></td>
-      </tr>
-      <tr>
-        <td><strong>EBITDA</strong></td>
-        <td class="r mono">$842M</td>
-        <td class="r mono">$524M</td>
-        <td class="r mono">$(159)M</td>
-        <td class="r mono">$(556)M</td>
-        <td class="r"><span class="tag red">Collapse</span></td>
-      </tr>
-      <tr>
-        <td><strong>Comp Store Sales</strong></td>
-        <td class="r mono">−6.6%</td>
-        <td class="r mono">−12.0%</td>
-        <td class="r mono">−14.1%</td>
-        <td class="r mono">−28.4%</td>
-        <td class="r"><span class="tag red">Accelerating</span></td>
-      </tr>
-      <tr>
-        <td><strong>Net Debt</strong></td>
-        <td class="r mono">$1.1B</td>
-        <td class="r mono">$1.5B</td>
-        <td class="r mono">$2.8B</td>
-        <td class="r mono">$4.4B</td>
-        <td class="r"><span class="tag red">+4x</span></td>
-      </tr>
-      <tr>
-        <td><strong>Inventory Turns</strong></td>
-        <td class="r mono">3.8x</td>
-        <td class="r mono">3.2x</td>
-        <td class="r mono">2.7x</td>
-        <td class="r mono">2.1x</td>
-        <td class="r"><span class="tag amber">Deteriorating</span></td>
-      </tr>
+      <tr><td><strong>Net sales</strong></td><td class="r mono">$11.16B</td><td class="r mono">$9.23B</td><td class="r mono">$7.87B</td><td class="r mono">$5.34B</td></tr>
+      <tr><td><strong>Gross margin</strong></td><td class="r mono">31.7%</td><td class="r mono">33.8%</td><td class="r mono">31.6%</td><td class="r mono">22.7%</td></tr>
+      <tr><td><strong>SG&amp;A % of sales</strong></td><td class="r mono">33.4%</td><td class="r mono">34.9%</td><td class="r mono">34.2%</td><td class="r mono">46.4% (Q3)</td></tr>
+      <tr><td><strong>Net loss</strong></td><td class="r mono">$(614)M</td><td class="r mono">$(151)M</td><td class="r mono">$(560)M</td><td class="r mono">$(1,117)M (9 mo.)</td></tr>
+      <tr><td><strong>Inventory</strong></td><td class="r mono">$2.09B</td><td class="r mono">$1.67B</td><td class="r mono">$1.73B</td><td class="r mono">$1.44B (Nov)</td></tr>
+      <tr><td><strong>Cash</strong></td><td class="r mono">$1.00B</td><td class="r mono">$1.35B</td><td class="r mono">$440M</td><td class="r mono">$154M (Nov)</td></tr>
+      <tr><td><strong>Long-term debt</strong></td><td class="r mono">$1.49B</td><td class="r mono">$1.19B</td><td class="r mono">$1.18B</td><td class="r mono">$1.94B (Nov)</td></tr>
     </tbody>
-  </table>
+  </table></div>
+  <p class="src">Fiscal years end around the last Saturday of February. FY2022 ended February 25, 2023. Part of the FY2019–FY2020 decline came from selling other chains.</p>
 
-  <div class="callout red">
-    <strong>The inflection point was FY2021.</strong> That was the year gross margin fell below the level where SG&amp;A leverage was mathematically possible. From that point, every dollar of revenue generated a net cash outflow at the operating level. The company needed to either restructure immediately or raise equity capital to buy time. It did neither at the required scale.
-  </div>
+  <div class="callout red"><strong>The gap that mattered:</strong> in Q3 FY2022 the company earned 22 cents of gross profit on each dollar of sales and spent 46 cents on SG&amp;A. Cost cuts alone could not close a gap that wide at the existing store count.</div>
 </section>
 
-<!-- CAPITAL STRUCTURE -->
 <section id="capital">
   <div class="section-num">03</div>
   <h2>Capital Structure</h2>
   <div class="section-rule"></div>
-  <div class="section-lead">
-    Creditor class map with principal amounts, seniority, collateral, and estimated recovery ranges based on asset base at filing.
-  </div>
+  <div class="section-lead">$1.82B of funded debt at the filing: $792M secured and $1.03B unsecured.</div>
 
-  <h3>Debt Stack at Filing (August 2023)</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Tranche</th>
-        <th>Lender / Holder</th>
-        <th class="r">Principal</th>
-        <th>Maturity</th>
-        <th>Security</th>
-        <th>Priority</th>
-        <th class="r">Est. Recovery</th>
-      </tr>
-    </thead>
+  <h3>Debt at Filing (April 23, 2023)</h3>
+  <div class="scroll mid"><table>
+    <thead><tr><th>Tranche</th><th>Agent / holder</th><th class="r">Amount</th><th>Maturity</th><th>Position</th></tr></thead>
     <tbody>
-      <tr>
-        <td><strong>ABL Revolver</strong></td>
-        <td>BofA (agent), syndicate</td>
-        <td class="r mono">~$1,200M</td>
-        <td>Aug 2026</td>
-        <td>1L — All assets</td>
-        <td><span class="tag green">Super Senior</span></td>
-        <td class="r mono cf-positive">85–95%</td>
-      </tr>
-      <tr>
-        <td><strong>FILO Term Loan</strong></td>
-        <td>Sixth Street (agent)</td>
-        <td class="r mono">~$375M</td>
-        <td>Aug 2027</td>
-        <td>1L — FILO tranche</td>
-        <td><span class="tag green">First Lien</span></td>
-        <td class="r mono cf-positive">70–85%</td>
-      </tr>
-      <tr>
-        <td><strong>Term Loan B</strong></td>
-        <td>Sixth Street / others</td>
-        <td class="r mono">~$375M</td>
-        <td>Aug 2027</td>
-        <td>2L — all assets</td>
-        <td><span class="tag amber">Second Lien</span></td>
-        <td class="r mono cf-negative">20–40%</td>
-      </tr>
-      <tr>
-        <td><strong>4.915% Sr. Notes</strong></td>
-        <td>Public noteholders</td>
-        <td class="r mono">~$300M</td>
-        <td>Aug 2034</td>
-        <td>Unsecured</td>
-        <td><span class="tag red">Unsecured</span></td>
-        <td class="r mono cf-negative">0–5%</td>
-      </tr>
-      <tr>
-        <td><strong>3.749% Sr. Notes</strong></td>
-        <td>Public noteholders</td>
-        <td class="r mono">~$300M</td>
-        <td>Aug 2024</td>
-        <td>Unsecured</td>
-        <td><span class="tag red">Unsecured</span></td>
-        <td class="r mono cf-negative">0–5%</td>
-      </tr>
-      <tr>
-        <td><strong>Trade Payables</strong></td>
-        <td>Vendor base (~500 vendors)</td>
-        <td class="r mono">~$1,400M</td>
-        <td>Current</td>
-        <td>Unsecured / reclamation</td>
-        <td><span class="tag red">Unsecured</span></td>
-        <td class="r mono cf-negative">5–15%</td>
-      </tr>
-      <tr>
-        <td><strong>Lease Obligations</strong></td>
-        <td>~900 landlords</td>
-        <td class="r mono">~$1,200M</td>
-        <td>Various</td>
-        <td>Unsecured / rejection claims</td>
-        <td><span class="tag red">Unsecured</span></td>
-        <td class="r mono cf-negative">2–8%</td>
-      </tr>
-      <tr>
-        <td><strong>Equity</strong></td>
-        <td>Public shareholders</td>
-        <td class="r mono">—</td>
-        <td>—</td>
-        <td>Residual</td>
-        <td><span class="tag gray">Equity</span></td>
-        <td class="r mono"><em style="color:var(--ink-4)">Zero</em></td>
-      </tr>
+      <tr><td><strong>ABL revolver</strong></td><td>JPMorgan (agent)</td><td class="r mono">$80.3M</td><td>Aug 2026</td><td><span class="tag green">First lien</span></td></tr>
+      <tr><td><strong>Letters of credit</strong></td><td>Under the ABL</td><td class="r mono">$102.6M</td><td>–</td><td><span class="tag green">First lien</span></td></tr>
+      <tr><td><strong>FILO term loan</strong></td><td>Sixth Street (agent)</td><td class="r mono">$547.1M</td><td>Aug 2027</td><td><span class="tag amber">First lien, paid after ABL</span></td></tr>
+      <tr><td><strong>Finance leases</strong></td><td>Equipment and property</td><td class="r mono">$61.5M</td><td>–</td><td><span class="tag gray">Specific assets</span></td></tr>
+      <tr><td><strong>3.749% senior notes</strong></td><td>Public holders</td><td class="r mono">$215.4M</td><td>Aug 2024</td><td><span class="tag red">Unsecured</span></td></tr>
+      <tr><td><strong>4.915% senior notes</strong></td><td>Public holders</td><td class="r mono">$209.7M</td><td>Aug 2034</td><td><span class="tag red">Unsecured</span></td></tr>
+      <tr><td><strong>5.165% senior notes</strong></td><td>Public holders</td><td class="r mono">$604.8M</td><td>Aug 2044</td><td><span class="tag red">Unsecured</span></td></tr>
+      <tr class="subtotal-row"><td><strong>Total funded debt</strong></td><td></td><td class="r mono">$1,821.4M</td><td></td><td></td></tr>
     </tbody>
-  </table>
+  </table></div>
+  <p>The $5.2B figure often quoted for this case is total liabilities. It includes trade payables, leases and gift cards along with the debt.</p>
 
-  <h3>Estimated Asset Base vs. Claims</h3>
-  <div class="stat-grid">
-    <div class="stat-item">
-      <div class="sk">Inventory (book)</div>
-      <div class="sv">$1.1B</div>
-      <div class="sc">Liquidation value: ~55–65% = $600–715M</div>
-    </div>
-    <div class="stat-item">
-      <div class="sk">Accounts Receivable</div>
-      <div class="sv">$186M</div>
-      <div class="sc">Mostly credit card receivables; ~90% collectible</div>
-    </div>
-    <div class="stat-item">
-      <div class="sk">PP&amp;E (net book)</div>
-      <div class="sv">$512M</div>
-      <div class="sc">Fixtures, tech, leasehold. Liquidation: ~20% = $100M</div>
-    </div>
-    <div class="stat-item">
-      <div class="sk">buybuy BABY</div>
-      <div class="sv amber">$400–600M</div>
-      <div class="sc">Best asset. Standalone sale process recommended</div>
-    </div>
-    <div class="stat-item">
-      <div class="sk">IP / Brand / Customer Data</div>
-      <div class="sv">$50–150M</div>
-      <div class="sc">BB&amp;B brand + customer email database; ~1M loyalty members</div>
-    </div>
-    <div class="stat-item">
-      <div class="sk">Total Recoverable Value</div>
-      <div class="sv amber">$1.4–1.7B</div>
-      <div class="sc">Against ~$5.2B total claims — significant impairment</div>
-    </div>
-  </div>
-
-  <div class="callout amber">
-    <strong>The ABL lenders are the de facto decision-makers.</strong> Their collateral (inventory + AR) covers most of the ABL balance, but deteriorates daily as comp sales fall. Their incentive is to move fast. The FILO holders are likely to take a meaningful haircut in liquidation; in a going-concern sale of buybuy BABY, they fare significantly better. This dynamic is the central negotiation in any restructuring.
-  </div>
-
-  <h3>Key Intercreditor Dynamics</h3>
+  <h3>Who Has Leverage</h3>
   <ul>
-    <li><strong>ABL vs. FILO:</strong> The FILO tranche was a second-lien component of the revolving credit facility — its recovery depends entirely on the inventory quality floor. In distressed inventory liquidation, FILO lenders face meaningful discount on the incremental collateral.</li>
-    <li><strong>Secured vs. Unsecured:</strong> The absolute priority rule in Chapter 11 means unsecured creditors (notes + trade) receive nothing until secured claims are paid in full. Given the asset shortfall, there is no economic scenario in which the unsecured notes recover material value in liquidation.</li>
-    <li><strong>buybuy BABY as swing asset:</strong> A sale of BABY at $400–500M changes the FILO recovery picture materially and could put something in the hands of the 2L. This is the only scenario where any party below first lien receives value.</li>
+    <li><strong>ABL lenders</strong> advance against inventory, so they can cut availability as it shrinks. Their balance fell from $550M in November to $80M by April.</li>
+    <li><strong>FILO lenders</strong> (“first in, last out”) share the collateral but are paid after the ABL. That makes their loan the one most exposed to how the inventory sells.</li>
+    <li><strong>Noteholders</strong> have no collateral. In October 2022 the company offered to exchange the notes, then ended the offer in January with no notes accepted.</li>
+    <li><strong>Vendors</strong> are unsecured too, but they control whether shelves get filled, which gives them leverage the noteholders lack.</li>
   </ul>
 </section>
 
-<!-- 13-WEEK CASH FLOW -->
 <section id="cashflow">
   <div class="section-num">04</div>
-  <h2>13-Week Cash Flow Model</h2>
+  <h2>13-Week Cash Flow</h2>
   <div class="section-rule"></div>
-  <div class="section-lead">
-    Built from Q3 FY2022 (period ending November 26, 2022) — the last clean quarterly filing before the terminal liquidity phase. Figures in $M. This model projects the business forward through early FY2023.
-  </div>
+  <div class="section-lead">Starts from the November 26, 2022 balance sheet and runs to the fiscal year-end. Figures in $M, on a cash basis.</div>
 
   <div class="callout neutral">
-    <strong>Model assumptions:</strong> Revenue run-rate based on Q3 FY2022 annualized ($1.66B / quarter = ~$128M/week). Comp sales decline of (4%) per week embedded. Gross margin 28.3%. SG&amp;A includes ~$245M quarterly fixed occupancy costs. Interest reflects drawn ABL at SOFR + 175bps (~7.5% all-in as of Q4 2022). Capex minimal (maintenance only).
+    <strong>Key assumptions:</strong> sales fall 40% from last year’s $2,051M, to $1,231M. The quarterly declines had been 25%, 28% and 33%, so the drop was widening by a few more points each time. Gross margin holds at Q3’s adjusted 22.8%. The company rebuys 85% of what it sells. Cash operating costs are Q3 SG&amp;A less depreciation, cut a further 5%. The full list is in <a href="#sources">Sources &amp; Assumptions</a>.
   </div>
 
-  <table style="font-size:12px;">
-    <thead>
-      <tr>
-        <th style="min-width:180px;">Line Item</th>
-        <th class="r">Wk 1</th>
-        <th class="r">Wk 2</th>
-        <th class="r">Wk 3</th>
-        <th class="r">Wk 4</th>
-        <th class="r">Wk 5–8<br><span style="font-weight:400;font-size:9px;">(4-wk)</span></th>
-        <th class="r">Wk 9–13<br><span style="font-weight:400;font-size:9px;">(5-wk)</span></th>
-        <th class="r">13-Wk<br>Total</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td colspan="8" style="padding:0.5rem 0.75rem; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-4); background:var(--paper-2);">OPERATING RECEIPTS</td></tr>
-      <tr>
-        <td>Retail store sales</td>
-        <td class="r cf-neutral">108</td>
-        <td class="r cf-neutral">104</td>
-        <td class="r cf-neutral">100</td>
-        <td class="r cf-neutral">97</td>
-        <td class="r cf-neutral">372</td>
-        <td class="r cf-neutral">451</td>
-        <td class="r cf-neutral">1,232</td>
-      </tr>
-      <tr>
-        <td>E-commerce / digital</td>
-        <td class="r cf-neutral">19</td>
-        <td class="r cf-neutral">19</td>
-        <td class="r cf-neutral">18</td>
-        <td class="r cf-neutral">18</td>
-        <td class="r cf-neutral">68</td>
-        <td class="r cf-neutral">82</td>
-        <td class="r cf-neutral">224</td>
-      </tr>
-      <tr>
-        <td>buybuy BABY</td>
-        <td class="r cf-neutral">14</td>
-        <td class="r cf-neutral">14</td>
-        <td class="r cf-neutral">14</td>
-        <td class="r cf-neutral">14</td>
-        <td class="r cf-neutral">54</td>
-        <td class="r cf-neutral">68</td>
-        <td class="r cf-neutral">178</td>
-      </tr>
-      <tr class="subtotal-row">
-        <td><strong>Total Receipts</strong></td>
-        <td class="r cf-total">141</td>
-        <td class="r cf-total">137</td>
-        <td class="r cf-total">132</td>
-        <td class="r cf-total">129</td>
-        <td class="r cf-total">494</td>
-        <td class="r cf-total">601</td>
-        <td class="r cf-total">1,634</td>
-      </tr>
-      <tr><td colspan="8" style="padding:0.5rem 0.75rem; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-4); background:var(--paper-2);">OPERATING DISBURSEMENTS</td></tr>
-      <tr>
-        <td>Cost of goods sold</td>
-        <td class="r cf-negative">(101)</td>
-        <td class="r cf-negative">(98)</td>
-        <td class="r cf-negative">(95)</td>
-        <td class="r cf-negative">(92)</td>
-        <td class="r cf-negative">(354)</td>
-        <td class="r cf-negative">(430)</td>
-        <td class="r cf-negative">(1,170)</td>
-      </tr>
-      <tr>
-        <td>Payroll &amp; benefits</td>
-        <td class="r cf-negative">(22)</td>
-        <td class="r cf-negative">(22)</td>
-        <td class="r cf-negative">(22)</td>
-        <td class="r cf-negative">(22)</td>
-        <td class="r cf-negative">(86)</td>
-        <td class="r cf-negative">(107)</td>
-        <td class="r cf-negative">(281)</td>
-      </tr>
-      <tr>
-        <td>Occupancy / rent</td>
-        <td class="r cf-negative">(19)</td>
-        <td class="r cf-negative">(19)</td>
-        <td class="r cf-negative">(19)</td>
-        <td class="r cf-negative">(19)</td>
-        <td class="r cf-negative">(74)</td>
-        <td class="r cf-negative">(93)</td>
-        <td class="r cf-negative">(243)</td>
-      </tr>
-      <tr>
-        <td>SG&amp;A (excl. above)</td>
-        <td class="r cf-negative">(18)</td>
-        <td class="r cf-negative">(18)</td>
-        <td class="r cf-negative">(18)</td>
-        <td class="r cf-negative">(18)</td>
-        <td class="r cf-negative">(68)</td>
-        <td class="r cf-negative">(85)</td>
-        <td class="r cf-negative">(225)</td>
-      </tr>
-      <tr>
-        <td>Vendor payments (net)</td>
-        <td class="r cf-negative">(45)</td>
-        <td class="r cf-negative">(42)</td>
-        <td class="r cf-negative">(40)</td>
-        <td class="r cf-negative">(38)</td>
-        <td class="r cf-negative">(148)</td>
-        <td class="r cf-negative">(165)</td>
-        <td class="r cf-negative">(478)</td>
-      </tr>
-      <tr class="subtotal-row">
-        <td><strong>Total Disbursements</strong></td>
-        <td class="r cf-negative">(205)</td>
-        <td class="r cf-negative">(199)</td>
-        <td class="r cf-negative">(194)</td>
-        <td class="r cf-negative">(189)</td>
-        <td class="r cf-negative">(730)</td>
-        <td class="r cf-negative">(880)</td>
-        <td class="r cf-negative">(2,397)</td>
-      </tr>
-      <tr><td colspan="8" style="padding:0.5rem 0.75rem; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-4); background:var(--paper-2);">FINANCING</td></tr>
-      <tr>
-        <td>ABL draws (net)</td>
-        <td class="r cf-positive">55</td>
-        <td class="r cf-positive">50</td>
-        <td class="r cf-positive">50</td>
-        <td class="r cf-positive">45</td>
-        <td class="r cf-positive">190</td>
-        <td class="r cf-positive">165</td>
-        <td class="r cf-positive">555</td>
-      </tr>
-      <tr>
-        <td>Interest / fees</td>
-        <td class="r cf-negative">(5)</td>
-        <td class="r cf-negative">(5)</td>
-        <td class="r cf-negative">(5)</td>
-        <td class="r cf-negative">(5)</td>
-        <td class="r cf-negative">(18)</td>
-        <td class="r cf-negative">(22)</td>
-        <td class="r cf-negative">(60)</td>
-      </tr>
-      <tr>
-        <td>Capex (maintenance)</td>
-        <td class="r cf-negative">(2)</td>
-        <td class="r cf-negative">(2)</td>
-        <td class="r cf-negative">(2)</td>
-        <td class="r cf-negative">(2)</td>
-        <td class="r cf-negative">(8)</td>
-        <td class="r cf-negative">(10)</td>
-        <td class="r cf-negative">(28)</td>
-      </tr>
-      <tr class="subtotal-row">
-        <td><strong>Net Weekly Cash Flow</strong></td>
-        <td class="r cf-negative">(16)</td>
-        <td class="r cf-negative">(19)</td>
-        <td class="r cf-negative">(19)</td>
-        <td class="r cf-negative">(22)</td>
-        <td class="r cf-negative">(62)</td>
-        <td class="r cf-negative">(111)</td>
-        <td class="r cf-negative">(249)</td>
-      </tr>
-      <tr>
-        <td><strong>Opening Cash</strong></td>
-        <td class="r mono">153</td>
-        <td class="r mono">137</td>
-        <td class="r mono">118</td>
-        <td class="r mono">99</td>
-        <td class="r mono">77</td>
-        <td class="r mono">15</td>
-        <td class="r mono">153</td>
-      </tr>
-      <tr>
-        <td><strong>Closing Cash</strong></td>
-        <td class="r cf-negative">137</td>
-        <td class="r cf-negative">118</td>
-        <td class="r cf-negative">99</td>
-        <td class="r cf-negative">77</td>
-        <td class="r cf-negative">15</td>
-        <td class="r cf-negative">(96)</td>
-        <td class="r cf-negative">(96)</td>
-      </tr>
-      <tr>
-        <td><strong>ABL Availability</strong></td>
-        <td class="r cf-neutral">280</td>
-        <td class="r cf-neutral">240</td>
-        <td class="r cf-neutral">198</td>
-        <td class="r cf-neutral">162</td>
-        <td class="r cf-neutral">82</td>
-        <td class="r cf-negative">0</td>
-        <td class="r cf-negative">—</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="scroll"><table><thead><tr><th>$M, week ending</th><th class="r">Wk 1<br>Dec 3</th><th class="r">Wk 2<br>Dec 10</th><th class="r">Wk 3<br>Dec 17</th><th class="r">Wk 4<br>Dec 24</th><th class="r">Wk 5<br>Dec 31</th><th class="r">Wk 6<br>Jan 7</th><th class="r">Wk 7<br>Jan 14</th><th class="r">Wk 8<br>Jan 21</th><th class="r">Wk 9<br>Jan 28</th><th class="r">Wk 10<br>Feb 4</th><th class="r">Wk 11<br>Feb 11</th><th class="r">Wk 12<br>Feb 18</th><th class="r">Wk 13<br>Feb 25</th><th class="r">13-wk<br>total</th></tr></thead><tbody><tr class="grp"><td colspan="15">Cash in</td></tr><tr class=""><td><strong>Net sales receipts</strong></td><td class="r">129</td><td class="r">117</td><td class="r">123</td><td class="r">142</td><td class="r">104</td><td class="r">80</td><td class="r">78</td><td class="r">76</td><td class="r">76</td><td class="r">77</td><td class="r">76</td><td class="r">76</td><td class="r">77</td><td class="r"><strong>1,231</strong></td></tr>
+<tr class="grp"><td colspan="15">Cash out</td></tr><tr class=""><td>Merchandise payments</td><td class="r neg">(62)</td><td class="r neg">(62)</td><td class="r neg">(62)</td><td class="r neg">(62)</td><td class="r neg">(63)</td><td class="r neg">(62)</td><td class="r neg">(62)</td><td class="r neg">(62)</td><td class="r neg">(62)</td><td class="r neg">(62)</td><td class="r neg">(62)</td><td class="r neg">(62)</td><td class="r neg">(63)</td><td class="r neg"><strong>(808)</strong></td></tr>
+<tr class=""><td>Vendors pulling in terms</td><td class="r">–</td><td class="r">–</td><td class="r neg">(12)</td><td class="r neg">(12)</td><td class="r neg">(12)</td><td class="r neg">(12)</td><td class="r neg">(12)</td><td class="r neg">(12)</td><td class="r neg">(12)</td><td class="r neg">(12)</td><td class="r neg">(12)</td><td class="r neg">(12)</td><td class="r">–</td><td class="r neg"><strong>(120)</strong></td></tr>
+<tr class=""><td>Payroll &amp; benefits</td><td class="r neg">(16)</td><td class="r neg">(17)</td><td class="r neg">(16)</td><td class="r neg">(16)</td><td class="r neg">(16)</td><td class="r neg">(17)</td><td class="r neg">(16)</td><td class="r neg">(16)</td><td class="r neg">(16)</td><td class="r neg">(17)</td><td class="r neg">(16)</td><td class="r neg">(16)</td><td class="r neg">(16)</td><td class="r neg"><strong>(211)</strong></td></tr>
+<tr class=""><td>Rent &amp; occupancy</td><td class="r neg">(11)</td><td class="r neg">(11)</td><td class="r neg">(11)</td><td class="r neg">(10)</td><td class="r neg">(11)</td><td class="r neg">(11)</td><td class="r neg">(11)</td><td class="r neg">(11)</td><td class="r neg">(11)</td><td class="r neg">(10)</td><td class="r neg">(11)</td><td class="r neg">(11)</td><td class="r neg">(11)</td><td class="r neg"><strong>(141)</strong></td></tr>
+<tr class=""><td>Other operating costs</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg">(9)</td><td class="r neg"><strong>(117)</strong></td></tr>
+<tr class=""><td>Closing &amp; advisor costs</td><td class="r neg">(2)</td><td class="r neg">(3)</td><td class="r neg">(2)</td><td class="r neg">(2)</td><td class="r neg">(3)</td><td class="r neg">(2)</td><td class="r neg">(2)</td><td class="r neg">(2)</td><td class="r neg">(3)</td><td class="r neg">(2)</td><td class="r neg">(2)</td><td class="r neg">(3)</td><td class="r neg">(2)</td><td class="r neg"><strong>(30)</strong></td></tr>
+<tr class=""><td>Capex</td><td class="r neg">(3)</td><td class="r neg">(2)</td><td class="r neg">(3)</td><td class="r neg">(3)</td><td class="r neg">(2)</td><td class="r neg">(3)</td><td class="r neg">(3)</td><td class="r neg">(3)</td><td class="r neg">(2)</td><td class="r neg">(3)</td><td class="r neg">(3)</td><td class="r neg">(2)</td><td class="r neg">(3)</td><td class="r neg"><strong>(35)</strong></td></tr>
+<tr class=""><td>ABL / FILO interest</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r neg">(7)</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r neg">(7)</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r neg">(7)</td><td class="r neg"><strong>(21)</strong></td></tr>
+<tr class=""><td>Feb 1 note coupons</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r neg">(25)</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r neg"><strong>(25)</strong></td></tr>
+<tr class="subtotal-row"><td><strong>Total cash out</strong></td><td class="r neg">(103)</td><td class="r neg">(104)</td><td class="r neg">(115)</td><td class="r neg">(114)</td><td class="r neg">(123)</td><td class="r neg">(116)</td><td class="r neg">(115)</td><td class="r neg">(115)</td><td class="r neg">(122)</td><td class="r neg">(140)</td><td class="r neg">(115)</td><td class="r neg">(115)</td><td class="r neg">(111)</td><td class="r neg"><strong>(1,508)</strong></td></tr>
+<tr class="grp"><td colspan="15">Liquidity</td></tr><tr class="subtotal-row"><td><strong>Net cash flow</strong></td><td class="r">26</td><td class="r">13</td><td class="r">8</td><td class="r">28</td><td class="r neg">(19)</td><td class="r neg">(36)</td><td class="r neg">(37)</td><td class="r neg">(39)</td><td class="r neg">(46)</td><td class="r neg">(63)</td><td class="r neg">(39)</td><td class="r neg">(39)</td><td class="r neg">(34)</td><td class="r neg"><strong>(277)</strong></td></tr>
+<tr class=""><td>Opening cash</td><td class="r">154</td><td class="r">180</td><td class="r">193</td><td class="r">201</td><td class="r">229</td><td class="r">210</td><td class="r">174</td><td class="r">137</td><td class="r">100</td><td class="r">100</td><td class="r">100</td><td class="r">100</td><td class="r">100</td><td class="r"><strong>154</strong></td></tr>
+<tr class=""><td>ABL draw (keeps $100M in cash)</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">2</td><td class="r">46</td><td class="r">63</td><td class="r">39</td><td class="r">39</td><td class="r">34</td><td class="r"><strong>223</strong></td></tr>
+<tr class=""><td><strong>Closing cash</strong></td><td class="r">180</td><td class="r">193</td><td class="r">201</td><td class="r">229</td><td class="r">210</td><td class="r">174</td><td class="r">137</td><td class="r">100</td><td class="r">100</td><td class="r">100</td><td class="r">100</td><td class="r">100</td><td class="r">100</td><td class="r"><strong>100</strong></td></tr>
+<tr class=""><td>Unused ABL availability</td><td class="r">318</td><td class="r">297</td><td class="r">273</td><td class="r">237</td><td class="r">223</td><td class="r">223</td><td class="r">225</td><td class="r">226</td><td class="r">182</td><td class="r">121</td><td class="r">85</td><td class="r">48</td><td class="r">17</td><td class="r"><strong>17</strong></td></tr>
+<tr class="subtotal-row highlight-row"><td><strong>Total liquidity</strong></td><td class="r">498</td><td class="r">490</td><td class="r">474</td><td class="r">466</td><td class="r">433</td><td class="r">397</td><td class="r">362</td><td class="r">326</td><td class="r">282</td><td class="r">221</td><td class="r">185</td><td class="r">148</td><td class="r">117</td><td class="r"><strong>117</strong></td></tr>
+</tbody></table></div>
 
   <div class="callout red">
-    <strong>Zero-cash event occurs in weeks 9–11</strong> under current trajectory. ABL availability is exhausted simultaneously as the borrowing base collapses from inventory deterioration. The company hits the wall with no liquidity cushion and no unencumbered asset to monetize. This timeline, replicated from actual filing data, explains why Chapter 11 was unavoidable — there was no runway left for an out-of-court restructuring.
+    <strong>The base case ends with $117M of liquidity.</strong> It does not run out inside 13 weeks, but after the holidays the business burns about $37M a week, which leaves roughly three more weeks. Nothing in this forecast fixes the problem.
   </div>
 
-  <h3>Key Cash Flow Sensitivities</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Variable</th>
-        <th>Base</th>
-        <th>Stress</th>
-        <th class="r">Weeks to Zero Cash</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Comp sales decline</td>
-        <td>(4%) / week</td>
-        <td>(6%) / week</td>
-        <td class="r cf-negative">Weeks 7–8</td>
-      </tr>
-      <tr>
-        <td>Vendor payment terms</td>
-        <td>Net-30 avg</td>
-        <td>Prepayment required</td>
-        <td class="r cf-negative">Weeks 5–6</td>
-      </tr>
-      <tr>
-        <td>ABL borrowing base</td>
-        <td>80% advance rate</td>
-        <td>70% (inventory markdown)</td>
-        <td class="r cf-negative">Weeks 6–7</td>
-      </tr>
-      <tr>
-        <td>BABY sale proceeds</td>
-        <td>None modeled</td>
-        <td>$450M received Wk 4</td>
-        <td class="r cf-positive">Extends 18–20 weeks</td>
-      </tr>
-    </tbody>
-  </table>
+  <h3>What Breaks It</h3>
+  <div class="scroll mid"><table>
+    <thead><tr><th>Case</th><th class="r">Liquidity, week 13</th><th class="r">Below $100M</th><th class="r">Runs out</th></tr></thead>
+    <tbody><tr><td><strong>Base case</strong><br><span style="font-size:12px;color:var(--ink-3);">Sales down 40%, no new lender reserves</span></td><td class="r mono">$117M</td><td class="r mono">Not in 13 weeks</td><td class="r mono">Not in 13 weeks</td></tr><tr><td><strong>Lenders add $200M of reserves in week 5</strong><br><span style="font-size:12px;color:var(--ink-3);">Sized from the overadvance JPMorgan found by mid-January</span></td><td class="r mono neg">$(85)M</td><td class="r mono">Week 9</td><td class="r mono">Week 11</td></tr><tr><td><strong>Sales down 45%</strong><br><span style="font-size:12px;color:var(--ink-3);">Holiday traffic is worse than the trend</span></td><td class="r mono">$89M</td><td class="r mono">Week 13</td><td class="r mono">Not in 13 weeks</td></tr><tr><td><strong>Vendors pull in $240M instead of $120M</strong><br><span style="font-size:12px;color:var(--ink-3);">Trade credit tightens twice as fast</span></td><td class="r mono neg">$(5)M</td><td class="r mono">Week 11</td><td class="r mono">Week 13</td></tr><tr><td><strong>All three together</strong></td><td class="r mono neg">$(231)M</td><td class="r mono">Week 7</td><td class="r mono">Week 9</td></tr></tbody>
+  </table></div>
+  <p>Lender reserves do more damage than any other single change tested, because they remove liquidity all at once. Negative figures show the size of the funding gap.</p>
 </section>
 
-<!-- WATERFALL -->
 <section id="waterfall">
   <div class="section-num">05</div>
-  <h2>Liquidation &amp; Recovery Waterfall</h2>
+  <h2>Recovery Waterfall</h2>
   <div class="section-rule"></div>
-  <div class="section-lead">
-    Distribution of asset recoveries against the creditor stack under a Chapter 7 liquidation scenario versus a going-concern sale. Figures in $M.
+  <div class="section-lead">Who gets paid if the remaining stores are liquidated, as of the April 2023 filing.</div>
+
+  <h3>Sources and Uses</h3>
+  <div class="scroll mid"><table>
+    <thead><tr><th>Item</th><th class="r">Low</th><th class="r">Mid</th><th class="r">High</th></tr></thead>
+    <tbody><tr><td>Store-closing proceeds (court estimate $718M, at 85% / 100% / 110%)</td><td class="r mono">$610M</td><td class="r mono">$718M</td><td class="r mono">$790M</td></tr><tr><td>Brand sales ($21.5M Bed Bath, $15.5M buybuy BABY)</td><td class="r mono">$37M</td><td class="r mono">$37M</td><td class="r mono">$37M</td></tr><tr><td>New DIP money</td><td class="r mono">$40M</td><td class="r mono">$40M</td><td class="r mono">$40M</td></tr><tr><td>Wind-down costs ($384M, at 110% / 100% / 90%)</td><td class="r mono">$(422)M</td><td class="r mono">$(384)M</td><td class="r mono">$(346)M</td></tr><tr class="subtotal-row"><td><strong>Net to distribute</strong></td><td class="r mono">$265M</td><td class="r mono">$411M</td><td class="r mono">$521M</td></tr></tbody>
+  </table></div>
+
+  <h3>Recovery by Class</h3>
+  <div style="display:flex;gap:8px;align-items:center;margin:1.4rem 0 10px;"><span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-3);">LOW CASE</span><span class="tag red">$265M to distribute</span></div><div class="waterfall-bar" style="margin-bottom:6px;"><div class="waterfall-label">ABL loans and letters of credit ($183M)</div><div class="waterfall-track"><div class="waterfall-fill blue" style="width:100%;">$183M, 100%</div></div></div><div class="waterfall-bar" style="margin-bottom:6px;"><div class="waterfall-label">DIP and FILO loans ($587M)</div><div class="waterfall-track"><div class="waterfall-fill teal" style="width:14.0%;padding:0;"></div><div class="wf-out" style="left:14.0%;">$82M, 14%</div></div></div><div class="waterfall-bar" style="margin-bottom:6px;"><div class="waterfall-label">Unsecured notes, trade, leases</div><div class="waterfall-track"><div style="height:100%;background:var(--paper-3);display:flex;align-items:center;padding:0 8px;font-size:10px;color:var(--ink-3);font-family:var(--font-mono);">Zero</div></div></div><div style="display:flex;gap:8px;align-items:center;margin:1.4rem 0 10px;"><span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-3);">MID CASE</span><span class="tag amber">$411M to distribute</span></div><div class="waterfall-bar" style="margin-bottom:6px;"><div class="waterfall-label">ABL loans and letters of credit ($183M)</div><div class="waterfall-track"><div class="waterfall-fill blue" style="width:100%;">$183M, 100%</div></div></div><div class="waterfall-bar" style="margin-bottom:6px;"><div class="waterfall-label">DIP and FILO loans ($587M)</div><div class="waterfall-track"><div class="waterfall-fill teal" style="width:38.9%;padding:0;"></div><div class="wf-out" style="left:38.9%;">$228M, 39%</div></div></div><div class="waterfall-bar" style="margin-bottom:6px;"><div class="waterfall-label">Unsecured notes, trade, leases</div><div class="waterfall-track"><div style="height:100%;background:var(--paper-3);display:flex;align-items:center;padding:0 8px;font-size:10px;color:var(--ink-3);font-family:var(--font-mono);">Zero</div></div></div><div style="display:flex;gap:8px;align-items:center;margin:1.4rem 0 10px;"><span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-3);">HIGH CASE</span><span class="tag green">$521M to distribute</span></div><div class="waterfall-bar" style="margin-bottom:6px;"><div class="waterfall-label">ABL loans and letters of credit ($183M)</div><div class="waterfall-track"><div class="waterfall-fill blue" style="width:100%;">$183M, 100%</div></div></div><div class="waterfall-bar" style="margin-bottom:6px;"><div class="waterfall-label">DIP and FILO loans ($587M)</div><div class="waterfall-track"><div class="waterfall-fill teal" style="width:57.6%;padding:0;"></div><div class="wf-out" style="left:57.6%;">$338M, 58%</div></div></div><div class="waterfall-bar" style="margin-bottom:6px;"><div class="waterfall-label">Unsecured notes, trade, leases</div><div class="waterfall-track"><div style="height:100%;background:var(--paper-3);display:flex;align-items:center;padding:0 8px;font-size:10px;color:var(--ink-3);font-family:var(--font-mono);">Zero</div></div></div>
+
+  <div class="callout amber" style="margin-top:2rem;">
+    <strong>The FILO loan is the fulcrum.</strong> The ABL is covered in every case and unsecured creditors are out of the money in every case, so the outcome turns on how much reaches the DIP and FILO group. Store-closing proceeds would need to reach about $1,077M, 50% above the company’s own estimate, before unsecured creditors received their first dollar.
   </div>
 
-  <h3>Gross Asset Recovery Estimates</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Asset</th>
-        <th class="r">Book Value</th>
-        <th class="r">Liquidation %</th>
-        <th class="r">Recovery ($M)</th>
-        <th>Notes</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Inventory — Core BB&amp;B</strong></td>
-        <td class="r mono">$820M</td>
-        <td class="r mono">55%</td>
-        <td class="r cf-neutral">$451M</td>
-        <td>GOB sale via Hilco/Gordon Bros; mixed brand/private label</td>
-      </tr>
-      <tr>
-        <td><strong>Inventory — BABY</strong></td>
-        <td class="r mono">$240M</td>
-        <td class="r mono">65%</td>
-        <td class="r cf-neutral">$156M</td>
-        <td>Better brand mix, less clearance pressure</td>
-      </tr>
-      <tr>
-        <td><strong>Accounts Receivable</strong></td>
-        <td class="r mono">$186M</td>
-        <td class="r mono">90%</td>
-        <td class="r cf-neutral">$167M</td>
-        <td>Primarily credit card receivables — highly collectible</td>
-      </tr>
-      <tr>
-        <td><strong>PP&amp;E (fixtures, tech)</strong></td>
-        <td class="r mono">$512M</td>
-        <td class="r mono">18%</td>
-        <td class="r cf-neutral">$92M</td>
-        <td>Store fixtures have minimal secondary market value</td>
-      </tr>
-      <tr>
-        <td><strong>IP / Brand / Database</strong></td>
-        <td class="r mono">—</td>
-        <td class="r mono">—</td>
-        <td class="r cf-neutral">$75M</td>
-        <td>Overstock.com acquired BB&amp;B IP and customer data for ~$21M; upside scenario $75M</td>
-      </tr>
-      <tr>
-        <td><strong>buybuy BABY (going concern)</strong></td>
-        <td class="r mono">—</td>
-        <td class="r mono">—</td>
-        <td class="r cf-positive">$0 (liq.) / $450M (sale)</td>
-        <td>Treated as separate sale process; zero if liquidated with core</td>
-      </tr>
-      <tr class="subtotal-row">
-        <td><strong>Total Gross Recovery</strong></td>
-        <td class="r mono">$1,758M+</td>
-        <td class="r mono">—</td>
-        <td class="r cf-total">~$941M–$1,391M</td>
-        <td>Range depends on BABY outcome</td>
-      </tr>
-      <tr>
-        <td>Less: Admin / professional fees</td>
-        <td class="r">—</td>
-        <td class="r">—</td>
-        <td class="r cf-negative">(~$150M)</td>
-        <td>Estimated Ch. 11 / Ch. 7 costs including advisor fees</td>
-      </tr>
-      <tr class="subtotal-row">
-        <td><strong>Net Distributable Value</strong></td>
-        <td class="r">—</td>
-        <td class="r">—</td>
-        <td class="r cf-total">~$791M–$1,241M</td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>Recovery Waterfall by Creditor Class</h3>
-
-  <div style="margin: 1.5rem 0 2rem;">
-    <div style="display:flex; gap: 8px; align-items:center; margin-bottom: 12px;">
-      <span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-4);">SCENARIO A — LIQUIDATION ONLY (No BABY sale)</span>
-      <span class="tag red">~$791M distributable</span>
-    </div>
-
-    <div class="waterfall-bar" style="margin-bottom:6px;">
-      <div class="waterfall-label">ABL Revolver (~$1,200M)</div>
-      <div class="waterfall-track">
-        <div class="waterfall-fill blue" style="width:65%;">~$780M recovered — 65%</div>
-      </div>
-    </div>
-    <div class="waterfall-bar" style="margin-bottom:6px;">
-      <div class="waterfall-label">FILO Term Loan (~$375M)</div>
-      <div class="waterfall-track">
-        <div class="waterfall-fill teal" style="width:3%;">~$11M — 3%</div>
-      </div>
-    </div>
-    <div class="waterfall-bar" style="margin-bottom:6px;">
-      <div class="waterfall-label">2L Term Loan (~$375M)</div>
-      <div class="waterfall-track">
-        <div class="waterfall-fill gray" style="width:1%;"></div>
-      </div>
-    </div>
-    <div class="waterfall-bar" style="margin-bottom:6px;">
-      <div class="waterfall-label">Sr. Unsecured Notes (~$600M)</div>
-      <div class="waterfall-track">
-        <div class="waterfall-fill red" style="width:0.5%;"></div>
-      </div>
-    </div>
-    <div class="waterfall-bar">
-      <div class="waterfall-label">Trade / Lease / Equity</div>
-      <div class="waterfall-track">
-        <div style="height:100%;background:var(--paper-3);display:flex;align-items:center;padding:0 8px;font-size:10px;color:var(--ink-4);font-family:var(--font-mono);">Zero</div>
-      </div>
-    </div>
-
-    <div style="margin-top: 1.5rem; display:flex; gap: 8px; align-items:center; margin-bottom: 12px;">
-      <span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-4);">SCENARIO B — LIQUIDATION + BABY SALE ($450M)</span>
-      <span class="tag amber">~$1,241M distributable</span>
-    </div>
-
-    <div class="waterfall-bar" style="margin-bottom:6px;">
-      <div class="waterfall-label">ABL Revolver (~$1,200M)</div>
-      <div class="waterfall-track">
-        <div class="waterfall-fill blue" style="width:100%;">$1,200M — 100% full recovery</div>
-      </div>
-    </div>
-    <div class="waterfall-bar" style="margin-bottom:6px;">
-      <div class="waterfall-label">FILO Term Loan (~$375M)</div>
-      <div class="waterfall-track">
-        <div class="waterfall-fill teal" style="width:11%;">~$41M — 11%</div>
-      </div>
-    </div>
-    <div class="waterfall-bar" style="margin-bottom:6px;">
-      <div class="waterfall-label">2L / Unsecured / Trade</div>
-      <div class="waterfall-track">
-        <div style="height:100%;background:var(--paper-3);display:flex;align-items:center;padding:0 8px;font-size:10px;color:var(--ink-4);font-family:var(--font-mono);">Zero</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="callout amber">
-    <strong>The BABY sale is the swing factor.</strong> It moves ABL recovery from partial to full and gives FILO lenders a path to partial recovery. Without it, ABL lenders take a ~35% loss and everything below is zeroed. This explains why Sixth Street (FILO/TL agent) had strong motivation to support a reorganization process long enough to execute an asset sale rather than triggering immediate liquidation.
-  </div>
+  <h3>Mid-Case Wind-Down Costs ($384M)</h3>
+  <ul><li>Payroll, 10 weeks at $13.8M (filed run rate): <strong>$138M</strong></li><li>Health programs at $14.3M a month (filed): <strong>$33M</strong></li><li>Utilities at $4.7M a month (filed): <strong>$11M</strong></li><li>Rent at $20M a month (assumed): <strong>$46M</strong></li><li>Professional fees (assumed): <strong>$60M</strong></li><li>Wind-down reserve (DIP minimum, filed): <strong>$36M</strong></li><li>Liquidator, freight and other (assumed): <strong>$60M</strong></li></ul>
+  <p>The biggest judgment here is treating the $718M estimate as proceeds before store operating costs. If it were already net of those costs, recoveries would be much higher. The actual paydown in section 08 supports the first reading.</p>
 </section>
 
-<!-- 72 HOUR -->
-<section id="h72">
+<section id="plan">
   <div class="section-num">06</div>
-  <h2>First 72-Hour Stabilization Plan</h2>
+  <h2>72 Hours to 30 Days</h2>
   <div class="section-rule"></div>
-  <div class="section-lead">
-    Day one through day three. This is crisis containment. Every action here is about stopping the bleeding before any strategic work begins.
-  </div>
+  <div class="section-lead">What the team does first, starting Monday, November 28, 2022. The order matters: cash control, then lenders, then vendors.</div>
 
-  <h3>Hour 0–24: Command and Control</h3>
+  <h3>First 72 Hours: Stabilize</h3>
   <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-dot red"></div>
-      <div class="tl-date">Hour 1–4</div>
-      <div class="tl-title">Establish the Restructuring Command Team</div>
-      <div class="tl-body">Bring in restructuring counsel (Kirkland &amp; Ellis or Weil), financial advisor (Lazard, Houlihan, or AlixPartners), and a Chief Restructuring Officer (CRO) with direct reporting to the board. The CRO owns liquidity. No capital allocation decisions occur without CRO sign-off from this moment forward. All existing cash approval authorities above $50K are suspended pending review.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot red"></div>
-      <div class="tl-date">Hour 4–8</div>
-      <div class="tl-title">ABL Lender Call — Borrowing Base Audit and Covenant Discussion</div>
-      <div class="tl-body">Get BofA (ABL agent) on the phone. Walk them through the current borrowing base certificate. Negotiate a 30-day covenant waiver or standstill agreement while the restructuring plan is developed. This is not optional — without ABL cooperation, there is no liquidity to fund operations in week two. Come with a preliminary stabilization plan and a specific ask, not just a problem statement.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot red"></div>
-      <div class="tl-date">Hour 8–16</div>
-      <div class="tl-title">Freeze All Discretionary Spending — Implement Weekly Cash Authorization</div>
-      <div class="tl-body">Every non-essential disbursement is suspended. Pending capex projects halted. Marketing spend reduced to zero outside of core loyalty/email. Travel and entertainment eliminated. All contracts with professional service providers reviewed for immediate termination or deferral. Every dollar paid from this point has a specific authorization. Institute daily cash reporting to the CRO desk.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot amber"></div>
-      <div class="tl-date">Hour 16–24</div>
-      <div class="tl-title">Internal Employee Communication — Stop the Talent Bleed</div>
-      <div class="tl-body">The moment restructuring advisors appear, key employees start updating their LinkedIn profiles. Issue a direct communication from the CRO and board to all employees at director level and above. Name the situation accurately. Provide a timeline. Announce retention packages for critical personnel — especially the buybuy BABY management team, which needs to remain intact through any sale process. Ambiguity at this stage accelerates departures.</div>
-    </div>
+    <div class="tl-item"><div class="tl-dot red"></div><div class="tl-date">Day 1</div><div class="tl-title">Take control of cash</div><div class="tl-body">Appoint a chief restructuring officer who approves every payment. Stop discretionary spending and capex. Move to daily cash reporting and a 13-week forecast that is updated weekly.</div></div>
+    <div class="tl-item"><div class="tl-dot red"></div><div class="tl-date">Day 1 – 2</div><div class="tl-title">Call JPMorgan and Sixth Street</div><div class="tl-body">Show them the forecast before they run their own. Ask for a short forbearance and no new reserves while a plan is built. This is the most important call, because reserves are what end the runway.</div></div>
+    <div class="tl-item"><div class="tl-dot amber"></div><div class="tl-date">Day 2 – 3</div><div class="tl-title">Rank vendors and stores</div><div class="tl-body">Sort vendors by how much traffic their products bring in, and pay those first for holiday goods. Rank every store by cash contribution after rent.</div></div>
   </div>
 
-  <h3>Hour 24–48: Information and Assessment</h3>
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-dot amber"></div>
-      <div class="tl-date">Hour 24–36</div>
-      <div class="tl-title">Full Vendor Payables Audit — Identify Critical vs. Non-Critical</div>
-      <div class="tl-body">Pull every open payable. Classify vendors into three tiers: (1) critical — goods needed to maintain minimum shelf presentation and store operations, (2) preferred — brands that drive customer traffic and must be preserved at all costs, (3) non-critical — can be deferred, reduced, or eliminated. This audit determines which vendors get paid in weeks 1–4 and which get deferred into any restructuring process. Make no payments to tier-3 vendors from this point without explicit CRO authorization.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot amber"></div>
-      <div class="tl-date">Hour 36–48</div>
-      <div class="tl-title">Store Performance Data Pull — Identify Immediate Closure Candidates</div>
-      <div class="tl-body">Extract four-wall contribution margin by store for every location. Identify the bottom quartile — approximately 200–225 stores — that are cash flow negative on a four-wall basis after occupancy. These are the immediate closure candidates. This is not a decision yet; it's the decision-ready data package. You want this information before any discussion with landlords or lenders so you negotiate from knowledge, not estimates.</div>
-    </div>
-  </div>
-
-  <h3>Hour 48–72: Stakeholder Communication</h3>
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-dot green"></div>
-      <div class="tl-date">Hour 48–60</div>
-      <div class="tl-title">Top 50 Vendor Meeting — Selective Partial Payment + Forward Commitment</div>
-      <div class="tl-body">Identify the 50 vendors whose product represents more than 60% of revenue. Call each one. Offer partial payment of past-due balances (50 cents on the dollar, in exchange for a written commitment to continue shipping through the restructuring period). This is a negotiation, not a charity. Vendors would rather have 50% now and a path to 100% over time than full exposure in a bankruptcy estate. Secure critical supply chain continuity for the next 8–12 weeks.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot green"></div>
-      <div class="tl-date">Hour 60–72</div>
-      <div class="tl-title">buybuy BABY Separation — Stand-Up Standalone Financials</div>
-      <div class="tl-body">Begin separating buybuy BABY's financial reporting from the consolidated entity. The goal is a clean standalone P&amp;L and balance sheet that can be shown to potential acquirers. Identify all intercompany allocations (shared services, IT, logistics) and begin carve-out analysis. The BABY sale process is the single most important value-creation action available to this estate — it needs to begin within 72 hours to have any chance of completing before liquidity forces a distressed sale.</div>
-    </div>
-  </div>
-</section>
-
-<!-- 30 DAYS -->
-<section id="h30">
-  <div class="section-num">07</div>
-  <h2>First 30-Day Intervention Plan</h2>
-  <div class="section-rule"></div>
-  <div class="section-lead">
-    Weeks 2 through 4. Stabilization is done. Now you are executing the restructuring thesis. Everything here is sequenced — the output of each action feeds the next.
-  </div>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Week</th>
-        <th>Action</th>
-        <th>Owner</th>
-        <th>Output</th>
-        <th>Cash Impact</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="tag gray">Wk 2</span></td>
-        <td><strong>File Chapter 11 (if pre-pack not achievable)</strong><br><span style="font-size:12px;color:var(--ink-3);">Commence case with DIP financing in place. First-day motions to protect employees, vendors, customers</span></td>
-        <td>Restructuring counsel</td>
-        <td>Automatic stay in place; DIP financing approved</td>
-        <td class="r cf-positive">+$250–400M DIP draw</td>
-      </tr>
-      <tr>
-        <td><span class="tag gray">Wk 2</span></td>
-        <td><strong>Launch buybuy BABY Sale Process</strong><br><span style="font-size:12px;color:var(--ink-3);">Engage Lazard or Jefferies as sell-side advisor. Initial outreach to strategic buyers (Carter's, DICK'S, Target) and PE (KKR, Bain, TPG)</span></td>
-        <td>Financial advisor + CRO</td>
-        <td>Teaser sent to 15–20 parties within 10 days</td>
-        <td class="r cf-positive">$400–600M (wk 10–14)</td>
-      </tr>
-      <tr>
-        <td><span class="tag gray">Wk 2</span></td>
-        <td><strong>Close Bottom-Quartile Stores (Phase 1)</strong><br><span style="font-size:12px;color:var(--ink-3);">Begin GOB sales at 150–200 identified negative-contribution stores. Hire Hilco or Tiger Capital for managed liquidation</span></td>
-        <td>Operations / real estate</td>
-        <td>150–200 store closures complete by week 8</td>
-        <td class="r cf-positive">+$80–120M inventory recovery</td>
-      </tr>
-      <tr>
-        <td><span class="tag gray">Wk 3</span></td>
-        <td><strong>Renegotiate Top 20 Landlord Leases</strong><br><span style="font-size:12px;color:var(--ink-3);">Approach highest-cost landlords for immediate rent reductions (25–40%). Rejection of leases on closed stores via bankruptcy process</span></td>
-        <td>Real estate counsel + CRO</td>
-        <td>Lease cost savings of $40–60M annualized</td>
-        <td class="r cf-positive">$8–12M / month</td>
-      </tr>
-      <tr>
-        <td><span class="tag gray">Wk 3</span></td>
-        <td><strong>Vendor Critical Vendor / PACA Motions</strong><br><span style="font-size:12px;color:var(--ink-3);">Identify which vendors qualify for critical vendor treatment. Pay them to restore credit terms. Structure reclamation claims resolution</span></td>
-        <td>Restructuring counsel</td>
-        <td>Supply chain restored to ~70% of pre-crisis levels</td>
-        <td class="r cf-negative">($40–60M) one-time</td>
-      </tr>
-      <tr>
-        <td><span class="tag gray">Wk 3</span></td>
-        <td><strong>Headcount Reduction — Corporate</strong><br><span style="font-size:12px;color:var(--ink-3);">Reduce corporate headcount by 25–35%. Cut all non-essential SG&amp;A. Eliminate private label development team entirely</span></td>
-        <td>HR + CRO</td>
-        <td>~800–1,100 FTE reduction</td>
-        <td class="r cf-positive">$60–85M annualized</td>
-      </tr>
-      <tr>
-        <td><span class="tag gray">Wk 4</span></td>
-        <td><strong>BB&amp;B Brand / IP Sale Process (Secondary)</strong><br><span style="font-size:12px;color:var(--ink-3);">Run parallel process for BB&amp;B.com domain, loyalty database, and brand IP. Overstock.com, Amazon, and Kroger are natural buyers</span></td>
-        <td>Financial advisor</td>
-        <td>LOIs expected by week 8; close by week 12</td>
-        <td class="r cf-positive">$20–75M</td>
-      </tr>
-      <tr>
-        <td><span class="tag gray">Wk 4</span></td>
-        <td><strong>DIP Budget Update and Revised 13-Week Model</strong><br><span style="font-size:12px;color:var(--ink-3);">With all actions above underway, rebuild the cash flow model. Present to DIP lenders and court as confirmation of restructuring progress</span></td>
-        <td>CRO + financial advisor</td>
-        <td>Updated liquidity model showing extended runway</td>
-        <td class="r">Neutral (reporting)</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="callout green">
-    <strong>End-of-month-1 target state:</strong> DIP financing in place, BABY sale process launched with IOIs received, 150+ stores in GOB liquidation, corporate SG&amp;A cut by 30%, vendor supply chain partially restored via critical vendor payments, lease negotiations underway with top 20 landlords. The company is losing less cash per week and the restructuring thesis is visible to all creditors.
-  </div>
-</section>
-
-<!-- CUT / PROTECT / SELL -->
-<section id="actions">
-  <div class="section-num">08</div>
-  <h2>Cut · Protect · Renegotiate · Sell</h2>
-  <div class="section-rule"></div>
-  <div class="section-lead">
-    A precise prescription — not a general framework. Applied to the actual BB&amp;B business lines, cost categories, and assets.
-  </div>
-
+  <h3>First 30 Days: Execute</h3>
   <div class="action-grid">
-    <div class="action-card cut">
-      <div class="ac-label">Cut — Immediately</div>
-      <div class="ac-title">Private Label Development</div>
-      <div class="ac-body">The eight owned brands are the strategic error that caused this crisis. Terminate all private label development, marketing, and procurement. Liquidate existing private label inventory at whatever price clears it. The cost of these programs (~$80M annually) is 100% waste given customer rejection rates.</div>
-    </div>
-    <div class="action-card cut">
-      <div class="ac-label">Cut — Immediately</div>
-      <div class="ac-title">Bottom-Quartile Store Fleet</div>
-      <div class="ac-body">~200–225 stores are cash-flow negative on a four-wall basis. Close them via GOB liquidation process immediately. Each month of delay costs roughly $8–12M in net cash burn on stores that have no path to profitability even in a recovery scenario.</div>
-    </div>
-    <div class="action-card cut">
-      <div class="ac-label">Cut — Immediately</div>
-      <div class="ac-title">Corporate Overhead (30–35%)</div>
-      <div class="ac-body">The corporate function is sized for a $12B retailer. It now serves a $5B retailer. Cut 800–1,100 corporate FTEs. Eliminate all VP-level and above redundancies post-CEO turnover. Consolidate real estate team, marketing team, and IT leadership.</div>
-    </div>
-    <div class="action-card cut">
-      <div class="ac-label">Cut — Phase Out</div>
-      <div class="ac-title">Non-Performing SKU Tail</div>
-      <div class="ac-body">Bottom 30% of SKU count by velocity contributes roughly 3% of revenue but consumes 15–20% of inventory working capital. Rationalize aggressively. Reduce SKU count from ~32,000 to ~18,000. This frees up inventory investment for high-turn national brand product.</div>
-    </div>
-
-    <div class="action-card protect">
-      <div class="ac-label">Protect — Non-Negotiable</div>
-      <div class="ac-title">buybuy BABY Operations + Team</div>
-      <div class="ac-body">This is the most valuable asset in the estate. Any disruption to BABY operations — management departures, brand damage, service degradation — directly impairs the sale value. Retention bonuses, operational ring-fencing, and separate reporting are not optional expenses; they are value preservation costs.</div>
-    </div>
-    <div class="action-card protect">
-      <div class="ac-label">Protect — Non-Negotiable</div>
-      <div class="ac-title">Top-20 National Brand Vendor Relationships</div>
-      <div class="ac-body">Vendors like KitchenAid, Dyson, All-Clad, and Cuisinart are the reason customers walk into BB&amp;B. Restoring these relationships — even at reduced terms — is the only path to revenue stabilization in any going-concern scenario. Pay them first, negotiate terms second, close stores third.</div>
-    </div>
-    <div class="action-card protect">
-      <div class="ac-label">Protect — Strategic Asset</div>
-      <div class="ac-title">Loyalty Customer Database</div>
-      <div class="ac-body">~32 million active customer records with purchase history, preferences, and email addresses. This database has standalone value of $50–150M to a strategic buyer. Do not degrade it by shutting off the email program — actively maintain engagement through the bankruptcy process to preserve list quality.</div>
-    </div>
-    <div class="action-card protect">
-      <div class="ac-label">Protect — Operational</div>
-      <div class="ac-title">Top-300 Store Fleet (Core)</div>
-      <div class="ac-body">The top 300 stores by four-wall contribution are generating real cash. They are the operating core of any going-concern scenario and the asset base for any buyer. Maintain staffing, inventory, and presentation standards at these locations regardless of what happens elsewhere.</div>
-    </div>
-
-    <div class="action-card renegotiate">
-      <div class="ac-label">Renegotiate — Urgent</div>
-      <div class="ac-title">Lease Portfolio (Top 100 Locations)</div>
-      <div class="ac-body">With bankruptcy protection, the company has leverage it never had out of court. Approach the top 100 landlords for 25–40% rent reductions in exchange for lease extensions or abandonment certainty. Most landlords will prefer reduced rent to a dark space. Target $40–60M in annualized lease savings.</div>
-    </div>
-    <div class="action-card renegotiate">
-      <div class="ac-label">Renegotiate — Critical</div>
-      <div class="ac-title">Vendor Payment Terms</div>
-      <div class="ac-body">The pre-crisis standard was Net-30 to Net-45 terms with major vendors. Many had tightened to prepayment. Use the critical vendor motion in bankruptcy to selectively restore terms — pay 50 cents on outstanding balances in exchange for written commitments to Net-30 terms for 12 months. This restores working capital cycle economics.</div>
-    </div>
-    <div class="action-card renegotiate">
-      <div class="ac-label">Renegotiate — Financial</div>
-      <div class="ac-title">DIP Financing Structure</div>
-      <div class="ac-body">Negotiate the DIP facility structure to include roll-up protection for existing ABL lenders (incentive for cooperation) while minimizing the fee load. Target $250–400M DIP commitment at SOFR + 400–500bps with 18-month maturity. Push back on roll-up provisions that encumber the BABY sale proceeds.</div>
-    </div>
-    <div class="action-card renegotiate">
-      <div class="ac-label">Renegotiate — Technology</div>
-      <div class="ac-title">Software &amp; Service Contracts</div>
-      <div class="ac-body">$80–100M in annual software, logistics, and service contracts. Many are long-term agreements with termination fees. Use bankruptcy to reject non-essential contracts and renegotiate critical ones (e-commerce platform, WMS, POS) at 30–50% cost reductions given the company's distressed status and reduced scale.</div>
-    </div>
-
-    <div class="action-card sell">
-      <div class="ac-label">Sell — Primary Priority</div>
-      <div class="ac-title">buybuy BABY (~$400–600M)</div>
-      <div class="ac-body">Launch immediately. Baby retail is a higher-margin, less commoditized category than home goods. Carter's, DICK'S Sporting Goods, Buy Buy Baby standalone PE, and Amazon are all credible acquirers. A clean standalone with strong management and $178M in quarterly revenue has real strategic value. Target close within 12–16 weeks of filing.</div>
-    </div>
-    <div class="action-card sell">
-      <div class="ac-label">Sell — Secondary</div>
-      <div class="ac-title">BB&amp;B Brand &amp; Customer Data ($20–75M)</div>
-      <div class="ac-body">The BB&amp;B brand has recognition value even as the physical stores close. Overstock.com (now Bed Bath &amp; Beyond — they actually purchased it post-filing for $21M), Amazon, or a direct-to-consumer operator could monetize the brand and customer database without the physical infrastructure. This is a fast, clean transaction.</div>
-    </div>
-    <div class="action-card sell">
-      <div class="ac-label">Sell — Asset</div>
-      <div class="ac-title">Owned Real Estate (2–3 Properties)</div>
-      <div class="ac-body">BB&amp;B owned a small number of store locations outright (most were leased). Any owned real estate should be sold and leased back immediately to generate cash for the estate. The proceeds are unencumbered relative to the inventory-collateralized ABL borrowing base.</div>
-    </div>
-    <div class="action-card sell">
-      <div class="ac-label">Sell — Process</div>
-      <div class="ac-title">Inventory via GOB Liquidation</div>
-      <div class="ac-body">Engage Hilco Global or Gordon Brothers for the going-out-of-business inventory liquidation at closing stores. Negotiate a guaranteed floor recovery of 50–55 cents on the dollar for BB&amp;B core inventory, 60–65 cents for BABY. Structure the sale to maximize recovery rate rather than speed — a 6–8 week GOB sale outperforms a rushed 3-week clearance.</div>
-    </div>
+    <div class="action-card cut"><div class="ac-label">Cut</div><div class="ac-title">Stores and private label</div><div class="ac-body">Start closing sales at the weakest stores while holiday traffic is there. Stop new private-label orders and clear what is in stock.</div></div>
+    <div class="action-card protect"><div class="ac-label">Protect</div><div class="ac-title">The best ~400 stores</div><div class="ac-body">Send scarce inventory to the strongest stores first. Empty shelves in good stores destroy the only business worth saving.</div></div>
+    <div class="action-card renegotiate"><div class="ac-label">Renegotiate</div><div class="ac-title">Notes, leases and terms</div><div class="ac-body">Open talks with noteholders on a debt-for-equity swap. Use Chapter 11 to reject leases at closed stores and to pay critical vendors in exchange for normal terms.</div></div>
+    <div class="action-card sell"><div class="ac-label">Sell</div><div class="ac-title">buybuy BABY</div><div class="ac-body">Market it as a running business. It had about $1.4B of sales in FY2021. By July 2023, after liquidation had started, the brand sold for about $15.5M.</div></div>
   </div>
 </section>
 
-<!-- SCENARIOS -->
 <section id="scenarios">
-  <div class="section-num">09</div>
+  <div class="section-num">07</div>
   <h2>Scenario Analysis</h2>
   <div class="section-rule"></div>
-  <div class="section-lead">
-    Four scenarios tested against the same baseline: Q3 FY2022 financial position. Each shows the cash flow impact, creditor recovery, and strategic outcome at 12-month horizon.
-  </div>
+  <div class="section-lead">Four 12-month paths from the same starting point: $6.21B of trailing sales and $1.98B of annualized cash SG&amp;A. The sales, margin and cost changes are assumptions.</div>
 
-  <div class="scenario-table">
-    <table>
-      <thead>
-        <tr>
-          <th style="width:160px;">Metric</th>
-          <th class="scenario-col-base" style="width:155px;">Base Case<br><span style="font-weight:400;font-size:9px;text-transform:none;">Status quo + DIP + BABY sale</span></th>
-          <th class="scenario-col-cut" style="width:155px;">Aggressive Cuts<br><span style="font-weight:400;font-size:9px;text-transform:none;">Max cost reduction, ~400 stores</span></th>
-          <th class="scenario-col-supply" style="width:155px;">Supplier Stretch<br><span style="font-weight:400;font-size:9px;text-transform:none;">Extended terms, national brand restoration</span></th>
-          <th class="scenario-col-close" style="width:155px;">Store Closures<br><span style="font-weight:400;font-size:9px;text-transform:none;">Close to 400-store fleet, going-concern sale</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Store Count (12mo)</strong></td>
-          <td class="scenario-col-base mono r">~650</td>
-          <td class="scenario-col-cut mono r">~400</td>
-          <td class="scenario-col-supply mono r">~700</td>
-          <td class="scenario-col-close mono r">~400</td>
-        </tr>
-        <tr>
-          <td><strong>Revenue (12mo run-rate)</strong></td>
-          <td class="scenario-col-base mono r">$3.2B</td>
-          <td class="scenario-col-cut mono r">$2.0B</td>
-          <td class="scenario-col-supply mono r">$3.8B</td>
-          <td class="scenario-col-close mono r">$2.2B</td>
-        </tr>
-        <tr>
-          <td><strong>Gross Margin %</strong></td>
-          <td class="scenario-col-base mono r">29.5%</td>
-          <td class="scenario-col-cut mono r">30.0%</td>
-          <td class="scenario-col-supply mono r">32.0%</td>
-          <td class="scenario-col-close mono r">31.5%</td>
-        </tr>
-        <tr>
-          <td><strong>SG&amp;A (annual)</strong></td>
-          <td class="scenario-col-base mono r">$1.10B</td>
-          <td class="scenario-col-cut mono r">$0.68B</td>
-          <td class="scenario-col-supply mono r">$1.20B</td>
-          <td class="scenario-col-close mono r">$0.75B</td>
-        </tr>
-        <tr>
-          <td><strong>EBITDA (12mo)</strong></td>
-          <td class="scenario-col-base"><span class="cf-negative">$(156)M</span></td>
-          <td class="scenario-col-cut"><span class="cf-negative">$(82)M</span></td>
-          <td class="scenario-col-supply"><span class="cf-positive">$16M</span></td>
-          <td class="scenario-col-close"><span class="cf-positive">$38M</span></td>
-        </tr>
-        <tr>
-          <td><strong>Cash from Operations</strong></td>
-          <td class="scenario-col-base"><span class="cf-negative">$(190)M</span></td>
-          <td class="scenario-col-cut"><span class="cf-negative">$(110)M</span></td>
-          <td class="scenario-col-supply"><span class="cf-negative">$(45)M</span></td>
-          <td class="scenario-col-close"><span class="cf-positive">$12M</span></td>
-        </tr>
-        <tr>
-          <td><strong>BABY Sale Proceeds</strong></td>
-          <td class="scenario-col-base"><span class="cf-positive">$450M</span></td>
-          <td class="scenario-col-cut"><span class="cf-positive">$450M</span></td>
-          <td class="scenario-col-supply"><span class="cf-positive">$500M</span></td>
-          <td class="scenario-col-close"><span class="cf-positive">$450M</span></td>
-        </tr>
-        <tr>
-          <td><strong>DIP Facility</strong></td>
-          <td class="scenario-col-base mono r">$300M</td>
-          <td class="scenario-col-cut mono r">$250M</td>
-          <td class="scenario-col-supply mono r">$350M</td>
-          <td class="scenario-col-close mono r">$200M</td>
-        </tr>
-        <tr>
-          <td><strong>Closing Cash (12mo)</strong></td>
-          <td class="scenario-col-base"><span class="cf-positive">$210M</span></td>
-          <td class="scenario-col-cut"><span class="cf-positive">$285M</span></td>
-          <td class="scenario-col-supply"><span class="cf-positive">$380M</span></td>
-          <td class="scenario-col-close"><span class="cf-positive">$330M</span></td>
-        </tr>
-        <tr>
-          <td><strong>ABL Recovery</strong></td>
-          <td class="scenario-col-base"><span class="cf-positive">~90%</span></td>
-          <td class="scenario-col-cut"><span class="cf-positive">~85%</span></td>
-          <td class="scenario-col-supply"><span class="cf-positive">~95%</span></td>
-          <td class="scenario-col-close"><span class="cf-positive">~95%</span></td>
-        </tr>
-        <tr>
-          <td><strong>FILO Recovery</strong></td>
-          <td class="scenario-col-base"><span class="cf-neutral">~25%</span></td>
-          <td class="scenario-col-cut"><span class="cf-neutral">~20%</span></td>
-          <td class="scenario-col-supply"><span class="cf-positive">~40%</span></td>
-          <td class="scenario-col-close"><span class="cf-positive">~45%</span></td>
-        </tr>
-        <tr>
-          <td><strong>Unsecured Recovery</strong></td>
-          <td class="scenario-col-base"><span class="cf-negative">~1%</span></td>
-          <td class="scenario-col-cut"><span class="cf-negative">~0%</span></td>
-          <td class="scenario-col-supply"><span class="cf-negative">~2%</span></td>
-          <td class="scenario-col-close"><span class="cf-negative">~3%</span></td>
-        </tr>
-        <tr>
-          <td><strong>Strategic Outcome</strong></td>
-          <td class="scenario-col-base" style="font-size:12px;">Partial going concern. Core BB&amp;B sold or wound down. BABY standalone.</td>
-          <td class="scenario-col-cut" style="font-size:12px;">Controlled wind-down. Smaller chain possible; likely full liquidation by month 18.</td>
-          <td class="scenario-col-supply" style="font-size:12px;">Best going-concern scenario. National brand restoration drives traffic recovery.</td>
-          <td class="scenario-col-close" style="font-size:12px;"><strong>Recommended.</strong> Clean 400-store fleet sold as going concern to strategic or PE buyer.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <div class="scroll mid scenario-table"><table><thead><tr><th>12-month view</th><th class="r scenario-col-base">Status quo<br><span style="font-weight:400;font-size:9px;text-transform:none;">Planned closures only</span></th><th class="r scenario-col-cut">Aggressive cuts<br><span style="font-weight:400;font-size:9px;text-transform:none;">Cut cost, keep the model</span></th><th class="r scenario-col-supply">Supplier reset<br><span style="font-weight:400;font-size:9px;text-transform:none;">Vendors paid, national brands back</span></th><th class="r scenario-col-close">Shrink to 400 stores<br><span style="font-weight:400;font-size:9px;text-transform:none;">Keep only the best stores</span></th></tr></thead><tbody><tr><td><strong>Stores</strong></td><td class="scenario-col-base mono r">~800</td><td class="scenario-col-cut mono r">~600</td><td class="scenario-col-supply mono r">~800</td><td class="scenario-col-close mono r">~400</td></tr><tr><td><strong>Sales change</strong></td><td class="scenario-col-base mono r">−40%</td><td class="scenario-col-cut mono r">−50%</td><td class="scenario-col-supply mono r">−25%</td><td class="scenario-col-close mono r">−55%</td></tr><tr><td><strong>Sales</strong></td><td class="scenario-col-base mono r">$3,726M</td><td class="scenario-col-cut mono r">$3,105M</td><td class="scenario-col-supply mono r">$4,658M</td><td class="scenario-col-close mono r">$2,795M</td></tr><tr><td><strong>Gross margin</strong></td><td class="scenario-col-base mono r">23%</td><td class="scenario-col-cut mono r">24%</td><td class="scenario-col-supply mono r">29%</td><td class="scenario-col-close mono r">30%</td></tr><tr><td><strong>Cash SG&amp;A cut</strong></td><td class="scenario-col-base mono r">−5%</td><td class="scenario-col-cut mono r">−45%</td><td class="scenario-col-supply mono r">−20%</td><td class="scenario-col-close mono r">−58%</td></tr><tr><td><strong>Cash SG&amp;A</strong></td><td class="scenario-col-base mono r">$1,880M</td><td class="scenario-col-cut mono r">$1,088M</td><td class="scenario-col-supply mono r">$1,583M</td><td class="scenario-col-close mono r">$831M</td></tr><tr class=subtotal-row><td><strong>EBITDA</strong></td><td class="scenario-col-base mono r">$(1,023)M</td><td class="scenario-col-cut mono r">$(343)M</td><td class="scenario-col-supply mono r">$(232)M</td><td class="scenario-col-close mono r">$7M</td></tr><tr><td><strong>EBITDA less interest</strong></td><td class="scenario-col-base mono r">$(1,157)M</td><td class="scenario-col-cut mono r">$(477)M</td><td class="scenario-col-supply mono r">$(366)M</td><td class="scenario-col-close mono r">$(127)M</td></tr><tr><td><strong>SG&amp;A cut needed for EBITDA break-even</strong></td><td class="scenario-col-base mono r">57%</td><td class="scenario-col-cut mono r">62%</td><td class="scenario-col-supply mono r">32%</td><td class="scenario-col-close mono r">58%</td></tr></tbody></table></div>
 
-  <h3>Recommended Scenario: Store Closures to 400-Store Fleet</h3>
   <div class="callout green">
-    <strong>The store closure scenario is the most defensible path to value preservation.</strong> Cutting to a 400-store fleet in the highest-traffic, highest-contribution markets creates a business that is operationally viable, financeable, and acquirable. A 400-store specialty retailer with restored national brand relationships, a 30% leaner cost structure, and $350M+ in cash from the BABY sale and GOB liquidation proceeds is a legitimate asset. Target acquirers include TJX Companies, Ollie's Bargain Outlet, and a PE platform looking for a specialty retail roll-up. The brand has recognition; the real estate positions exist; the vendor relationships can be restored. What cannot be salvaged is the existing cost and debt structure — which is why this scenario requires a clean Chapter 11 process, not an out-of-court workout.
+    <strong>Shrinking to 400 stores is the only path near break-even,</strong> at $7M of EBITDA against $(1,023)M for the status quo. It is still $(127)M after interest at Q3’s annualized rate of $134M, so it only works if the notes become equity and the secured debt is paid down from closing sales.
   </div>
 
-  <h3>What This Simulation Proves</h3>
-  <p>Bed Bath &amp; Beyond did not fail because retail is dying. It failed because of a precise sequence of self-inflicted decisions that a competent restructuring intervention — delivered 12 months earlier — could have interrupted:</p>
+  <h3>Where This Could Be Wrong</h3>
   <ul>
-    <li><strong>The private label pivot was reversible</strong> as late as Q2 2022. National brand relationships could have been rebuilt with vendor payments and commitment to shelf space. The comp decline curve was steep but not yet terminal.</li>
-    <li><strong>The BABY division was always separable</strong> and worth $400–600M as a standalone. This asset sat inside a collapsing entity when it should have been sold, spun, or used as DIP collateral a year before filing.</li>
-    <li><strong>The debt structure was manageable in 2021</strong> at a $7–8B revenue run-rate. The company needed an equity raise, a covenant waiver, and a creditor-supported restructuring plan — not a leveraged equity offering into a declining stock price.</li>
-    <li><strong>The real estate portfolio was a liability that should have been addressed in 2020</strong> when pandemic lease forbearance created a negotiating window. That window was not used. By 2022, landlords had leverage again.</li>
+    <li><strong>Overhead:</strong> the 400-store case closes 58% of stores and assumes 58% of cash SG&amp;A goes with them. Corporate and distribution costs usually fall more slowly.</li>
+    <li><strong>Margin:</strong> a 30% gross margin needs national brands back on shelves, which depends on vendors trusting the company again.</li>
+    <li><strong>One-time costs:</strong> severance, lease claims and bankruptcy fees are not included in this table.</li>
+  </ul>
+</section>
+
+<section id="check">
+  <div class="section-num">08</div>
+  <h2>Model vs. Actual</h2>
+  <div class="section-rule"></div>
+  <div class="section-lead">The outcome is known, so the model can be checked against it.</div>
+  <div class="scroll mid"><table>
+    <thead><tr><th>Question</th><th>Model</th><th>What happened</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Q4 FY2022 sales</strong></td><td>Down 40%, to $1,231M</td><td>Down about 42%, to about $1.18B (full year less nine months)</td></tr>
+      <tr><td><strong>When lenders end the runway</strong></td><td>With $200M of reserves, liquidity is below $100M in week 9</td><td>JPMorgan took control of cash on January 23, 2023, which is week 9</td></tr>
+      <tr><td><strong>DIP and FILO recovery</strong></td><td>14% to 58%, mid case 39%</td><td>By July 2023, about $175M of $587M had been paid (30%), with $42M of assets left</td></tr>
+      <tr><td><strong>Unsecured recovery</strong></td><td>Zero</td><td>0% to 2.5%, per the disclosure statement</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout neutral"><strong>A fair warning:</strong> this is a check, not a prediction. I built it after the fact, and the $200M reserve case was sized from the overadvance that later appeared in court filings.</div>
+</section>
+
+<section id="sources">
+  <div class="section-num">09</div>
+  <h2>Sources &amp; Assumptions</h2>
+  <div class="section-rule"></div>
+
+  <h3>Sources</h3>
+  <ul>
+    <li><a href="https://bankruptcy-proxy-api.dowjones.ai/cases/New_Jersey_Bankruptcy_Court/2--23-bk-13359/Bed_Bath_&amp;_Beyond_Inc/docs/10.pdf">First-day declaration of Holly Etlin</a>, Case 23-13359, Docket 10: debt balances, agents, vendor credit, ABL default, store-closing estimate, payroll and utilities</li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/886158/000088615823000002/exhibit991-pressreleaseq32.htm">Q3 FY2022 results, Form 8-K</a>: sales, margin, SG&amp;A, cash, inventory, debt and cash flow at November 26, 2022</li>
+    <li><a href="https://ca.marketscreener.com/quote/stock/BED-BATH-BEYOND-INC-4852/news/Bed-Bath-Beyond-Inc-Reports-Earnings-Results-for-the-Third-Quarter-and-Nine-Months-Ended-November-42709417">Nine-month FY2022 results</a>: sales and net loss</li>
+    <li><a href="https://ycharts.com/news/story/PRN-NY23918-20220413">FY2021 results release</a> and <a href="https://capedge.com/filing/886158/0000886158-20-000006/BBBYQ-8K/file/2">FY2019 results release</a>: historical figures and last year’s Q4 sales</li>
+    <li><a href="https://www.hometextilestoday.com/financial-results/bed-bath-bust-final-fiscal-year-report-reveals-50-drop-in-gross-profit/">Home Textiles Today on the FY2022 10-K</a>: full-year sales and gross margin</li>
+    <li><a href="https://pitchbook.com/news/articles/bed-bath-beyond-chapter-11-liquidation-plan-nets-confirmation">PitchBook on plan confirmation</a>: loan balances in July 2023 and estimated recoveries</li>
+    <li><a href="https://www.bankruptcydata.com/feeds/blog/bedbathandbeyond-bankruptcy">BankruptcyData case timeline</a>: brand sale prices</li>
+    <li><a href="https://www.washingtonexaminer.com/?p=1355074">Washington Examiner, citing CNN</a>: $11.8B of buybacks since 2004</li>
   </ul>
 
-  <div class="callout neutral">
-    <strong>Final assessment:</strong> In the most favorable scenario, a turnaround team arriving in Q3 2022 with full authority could have preserved $800M–$1.1B in going-concern value versus the ~$300M ultimately recovered in the actual Chapter 11 liquidation. The delta — $500–800M — represents the cost of late intervention, management paralysis, and strategic misdiagnosis.
-  </div>
+  <h3>Cash Flow Assumptions</h3>
+  <ul>
+    <li><strong>Starting availability:</strong> about $347M, from reported liquidity of about $0.5B less $153.5M of cash.</li>
+    <li><strong>Timing:</strong> 41.5% of the quarter’s sales land in the first four weeks. Operating costs and merchandise payments are spread evenly.</li>
+    <li><strong>Merchandise:</strong> $808M, which is 85% of cost of goods sold. Vendors also pull in $120M of the $698M payables balance over weeks 3 to 12.</li>
+    <li><strong>Operating costs:</strong> $470M, split 45% payroll, 30% occupancy and 25% other. The split is assumed and does not change the total.</li>
+    <li><strong>Interest:</strong> about $21M on the ABL and FILO loans, plus a $25M semiannual note payment on February 1, calculated from coupons and balances at filing.</li>
+    <li><strong>Other:</strong> $35M of capex, down from $96M in Q3, and $30M of closing and advisor costs.</li>
+    <li><strong>Borrowing base:</strong> availability falls by 75 cents for each dollar of inventory decline. The company keeps at least $100M in cash.</li>
+  </ul>
+
+  <h3>Waterfall Assumptions</h3>
+  <ul>
+    <li>Letters of credit are fully drawn. The ABL is paid first, then the DIP and FILO loans as one $587.1M group ($547.1M of FILO, including the $200M rolled into the DIP, plus $40M of new money).</li>
+    <li>Wind-down lasts 10 weeks, from the filing to the June 30, 2023 store exit date.</li>
+    <li>Finance leases are assumed to be satisfied by the leased assets. Lease sales and litigation recoveries are excluded.</li>
+  </ul>
 </section>
 
 <div class="doc-footer">
-  <span>Project Meridian — Turnaround Simulation</span>
-  <span>Bed Bath &amp; Beyond, Inc. — Chapter 11 Filed August 9, 2023</span>
-  <span>Prepared for analytical purposes using public data</span>
+  <span>Bed Bath &amp; Beyond Restructuring Analysis</span>
+  <span>Samuel Gebreyohannes</span>
+  <span>For educational purposes. Not investment advice.</span>
 </div>
 
 </main>
